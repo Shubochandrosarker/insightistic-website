@@ -17,7 +17,7 @@ $ins_gv_giveaway_url = 'https://kingsumo.com/g/1j2n8k3/win-10-insightistic-ai-bu
 $ins_gv_appsumo_url  = function_exists( 'insightistic_promo_url' )
 	? insightistic_promo_url( 'ga' )
 	: 'https://appsumo.com/pl/awgmwlRYiT/';
-$ins_gv_end_iso      = '2026-11-30T06:00:51Z'; // KingSumo ends_at (verified 2026-11-29).
+$ins_gv_end_iso      = '2026-12-30T06:00:51Z'; // KingSumo ends_at (extended; verified 2026-11-30).
 
 // This drop-in may live in mu-plugins OR a normal plugin folder — derive the
 // asset base URL from the real path instead of plugins_url().
@@ -29,7 +29,7 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Win 10 Insightistic Tier 5 Lifetime Licenses (worth $4,990) | Insightistic Giveaway</title>
-<meta name="description" content="Enter the Insightistic giveaway: 10 winners get a Tier 5 lifetime license — 50 websites, AI visibility runs, Agent JOLLEY, rank tracking and white-label reports. Free to enter, ends November 30." />
+<meta name="description" content="Enter the Insightistic giveaway: 10 winners get a Tier 5 lifetime license — 50 websites, AI visibility runs, Agent JOLLEY, rank tracking and white-label reports. Free to enter, ends December 30." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://www.insightistic.com/giveaway/" />
 
@@ -46,7 +46,7 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
   "@type": "WebPage",
   "name": "Win 10 Insightistic Tier 5 Lifetime Licenses — Giveaway",
   "url": "https://www.insightistic.com/giveaway/",
-  "description": "Insightistic giveaway: 10 winners each receive a Tier 5 lifetime license (value $499 each, $4,990 total). Entry via KingSumo. Ends November 30, 2026.",
+  "description": "Insightistic giveaway: 10 winners each receive a Tier 5 lifetime license (value $499 each, $4,990 total). Entry via KingSumo. Ends December 30, 2026.",
   "publisher": {
     "@type": "Organization",
     "name": "WordPressistic LLC",
@@ -90,7 +90,7 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
 	</p>
 
 	<div class="ins-gv__countdown" id="ins-gv-countdown" data-end="<?php echo esc_attr( $ins_gv_end_iso ); ?>">
-		<p class="ins-gv__countdown-label">Giveaway ends in — November 30, 12:00 PM (Dhaka) / 06:00 UTC</p>
+		<p class="ins-gv__countdown-label">Giveaway ends in — December 30, 12:00 PM (Dhaka) / 06:00 UTC</p>
 		<div class="ins-gv__countdown-grid" role="timer" aria-label="Time left to enter the giveaway">
 			<div class="ins-gv__cd-box"><span id="ins-gv-d">00</span><small>Days</small></div>
 			<div class="ins-gv__cd-box"><span id="ins-gv-h">00</span><small>Hours</small></div>
@@ -171,14 +171,14 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
 		<div class="ins-gv__steps">
 			<article class="ins-gv__step"><span class="ins-gv__step-num">1</span><h3>Enter with your email</h3><p>Drop your email into the KingSumo panel above. That is your first entry — no purchase, no card.</p></article>
 			<article class="ins-gv__step ins-gv__step--2"><span class="ins-gv__step-num">2</span><h3>Share and earn bonus entries</h3><p>KingSumo gives you a unique referral link — every friend who joins through it adds <strong>3 more entries</strong> for you.</p></article>
-			<article class="ins-gv__step ins-gv__step--3"><span class="ins-gv__step-num">3</span><h3>Winners notified by email</h3><p>When the giveaway closes on November 30, we draw <strong>10 winners</strong> and email them within 48 hours.</p></article>
+			<article class="ins-gv__step ins-gv__step--3"><span class="ins-gv__step-num">3</span><h3>Winners notified by email</h3><p>When the giveaway closes on December 30, we draw <strong>10 winners</strong> and email them within 48 hours.</p></article>
 		</div>
 	</section>
 
 	<section class="ins-gv__section" aria-labelledby="ins-gv-faq-title">
 		<h2 id="ins-gv-faq-title">Frequently asked questions</h2>
 		<div class="ins-gv__faq">
-			<details><summary>When does the giveaway end?</summary><p>November 30, 2026 — 12:00 PM in Dhaka (06:00 UTC). The countdown at the top of this page shows the exact time left; when it reaches zero, entry closes.</p></details>
+			<details><summary>When does the giveaway end?</summary><p>December 30, 2026 — 12:00 PM in Dhaka (06:00 UTC). The countdown at the top of this page shows the exact time left; when it reaches zero, entry closes.</p></details>
 			<details><summary>How many winners are there?</summary><p>Ten. Each winner receives one Insightistic Tier 5 lifetime license — a $499 value each, $4,990 in total.</p></details>
 			<details><summary>How will winners be notified?</summary><p>By email within 48 hours after the giveaway ends. Enter with an email address you actually check.</p></details>
 			<details><summary>Can I earn more than one entry?</summary><p>Yes — share the referral link KingSumo gives you. Every friend who enters through your link earns you 3 bonus entries.</p></details>
