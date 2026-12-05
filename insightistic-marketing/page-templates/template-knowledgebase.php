@@ -6,7 +6,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 get_header();
-?><main id="main" class="ins-main ins-knowledgebase">
+?><main id="main" class="ins-main ins-knowledgebase ins-editorial">
 	<section class="ins-section ins-page-hero">
 		<div class="ins-container ins-narrow ins-center">
 			<?php insightistic_breadcrumbs(); ?>
@@ -20,6 +20,7 @@ get_header();
 			</form>
 		</div>
 	</section>
+	<?php get_template_part( 'template-parts/knowledgebase/setup' ); ?>
 	<?php get_template_part( 'template-parts/knowledgebase/directory' ); ?>
 	<section class="ins-section ins-kb-trust">
 		<div class="ins-container ins-narrow ins-center">

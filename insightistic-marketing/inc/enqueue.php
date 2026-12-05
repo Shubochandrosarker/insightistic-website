@@ -39,6 +39,10 @@ add_action(
 			wp_enqueue_style( 'insightistic-public-overview', $css . '/public-overview.css', array( 'insightistic-marketing-design' ), $ver );
 			wp_enqueue_script( 'insightistic-public-overview', $js . '/public-overview.js', array(), $ver, true );
 		}
+		if ( is_singular( 'post' ) || is_home() || is_page( array( 'blog', 'knowledgebase' ) ) ) {
+			wp_enqueue_style( 'insightistic-editorial', $css . '/editorial.css', array( 'insightistic-marketing-design' ), $ver );
+		}
+
 		// Pricing comparison assets belong to the dedicated pricing page.
 		if ( is_page_template( 'page-templates/template-pricing.php' ) || is_page( 'pricing' ) ) {
 			wp_enqueue_script( 'insightistic-pricing-toggle', $js . '/pricing-toggle.js', array(), $ver, true );

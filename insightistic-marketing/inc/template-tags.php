@@ -69,31 +69,53 @@ function insightistic_current_title() {
 }
 
 /**
- * Schema-ready breadcrumb trail.
+ * Shared breadcrumb data keeps the visible trail and JSON-LD aligned.
  */
+function insightistic_breadcrumb_items() {
+	$items = array( array( 'name' => __( 'Home', 'insightistic-marketing' ), 'url' => home_url( '/' ) ) );
+	$blog  = (int) get_option( 'page_for_posts' );
+	$blog_url = $blog ? get_permalink( $blog ) : home_url( '/blog/' );
+	if ( is_singular( 'post' ) ) {
+		$items[] = array( 'name' => __( 'Blog', 'insightistic-marketing' ), 'url' => $blog_url );
+		$cats = get_the_category();
+		if ( $cats ) {
+			$link = get_category_link( $cats[0]->term_id );
+			if ( $link && ! is_wp_error( $link ) ) {
+				$items[] = array( 'name' => $cats[0]->name, 'url' => $link );
+			}
+		}
+		$items[] = array( 'name' => insightistic_current_title(), 'url' => insightistic_seo_canonical_url() );
+	} elseif ( is_page() ) {
+		$items[] = array( 'name' => insightistic_current_title(), 'url' => insightistic_seo_canonical_url() );
+	} elseif ( is_home() ) {
+		$items[] = array( 'name' => $blog ? get_the_title( $blog ) : __( 'Blog', 'insightistic-marketing' ), 'url' => insightistic_seo_canonical_url() );
+	} elseif ( is_archive() ) {
+		$items[] = array( 'name' => wp_strip_all_tags( get_the_archive_title() ), 'url' => insightistic_seo_canonical_url() );
+	} elseif ( is_search() ) {
+		$items[] = array( 'name' => __( 'Search results', 'insightistic-marketing' ), 'url' => '' );
+	}
+	return $items;
+}
+
 function insightistic_breadcrumbs() {
 	if ( is_front_page() ) {
 		return;
 	}
-
-	echo '<nav class="ins-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'insightistic-marketing' ) . '">';
-	echo '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'insightistic-marketing' ) . '</a>';
-
-	if ( is_singular( 'post' ) ) {
-		$cats = get_the_category();
-		if ( ! empty( $cats ) ) {
-			echo ' <span aria-hidden="true">/</span> <a href="' . esc_url( get_category_link( $cats[0]->term_id ) ) . '">' . esc_html( $cats[0]->name ) . '</a>';
+	$items = insightistic_breadcrumb_items();
+	echo '<nav class="ins-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'insightistic-marketing' ) . '"><ol style="display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0">';
+	foreach ( $items as $index => $item ) {
+		echo '<li>';
+		if ( $index ) {
+			echo '<span aria-hidden="true">/</span> ';
 		}
-		echo ' <span aria-hidden="true">/</span> <span aria-current="page">' . esc_html( insightistic_current_title() ) . '</span>';
-	} elseif ( is_page() ) {
-		echo ' <span aria-hidden="true">/</span> <span aria-current="page">' . esc_html( insightistic_current_title() ) . '</span>';
-	} elseif ( is_category() || is_archive() ) {
-		echo ' <span aria-hidden="true">/</span> <span aria-current="page">' . esc_html( wp_strip_all_tags( get_the_archive_title() ) ) . '</span>';
-	} elseif ( is_search() ) {
-		echo ' <span aria-hidden="true">/</span> <span aria-current="page">' . esc_html__( 'Search results', 'insightistic-marketing' ) . '</span>';
+		if ( $index === count( $items ) - 1 && $index ) {
+			echo '<span aria-current="page">' . esc_html( $item['name'] ) . '</span>';
+		} else {
+			echo '<a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['name'] ) . '</a>';
+		}
+		echo '</li>';
 	}
-
-	echo '</nav>';
+	echo '</ol></nav>';
 }
 
 /** Post byline (date + author + category) for blog templates. */

@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Keep the marketing theme's cache-busting version separate from the
 // Insightistic Connector plugin's global version constant.
-define( 'INSIGHTISTIC_MARKETING_VERSION', '1.8.0' );
+define( 'INSIGHTISTIC_MARKETING_VERSION', '1.8.1' );
 define( 'INSIGHTISTIC_DIR', get_template_directory() );
 define( 'INSIGHTISTIC_URI', get_template_directory_uri() );
 
@@ -32,6 +32,7 @@ $insightistic_modules = array(
 	'/inc/page-provisioning.php', // idempotent public page/template setup
 	'/inc/formistic-provisioning.php', // auto-creates the 4 builder forms (spec §16.3)
 	'/inc/seo.php',            // canonical + Open Graph/Twitter meta, resource hints
+	'/inc/editorial.php',      // post outline, banners and recommendations
 	'/inc/template-tags.php',  // reusable output (breadcrumbs, meta, pagination)
 	'/inc/cpt.php',            // optional testimonial CPT
 	'/inc/customizer.php',     // site-owner editable options
