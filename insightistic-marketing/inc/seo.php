@@ -100,11 +100,14 @@ function insightistic_seo_title() {
 }
 
 function insightistic_seo_canonical_url() {
+	if ( is_paged() && ( is_home() || is_archive() || is_page( 'blog' ) ) ) {
+		return get_pagenum_link( (int) get_query_var( 'paged' ), false );
+	}
 	if ( is_front_page() ) {
 		return home_url( '/' );
 	}
 	if ( is_singular() ) {
-		return get_permalink();
+		return wp_get_canonical_url() ?: get_permalink();
 	}
 	if ( is_home() ) {
 		$page = get_option( 'page_for_posts' );
@@ -118,12 +121,12 @@ function insightistic_seo_canonical_url() {
 }
 
 function insightistic_output_seo_meta() {
+	// There must be only one canonical. Core handles singular pages only;
+	// the recognised plugin (when present) or the theme owns the full graph.
+	remove_action( 'wp_head', 'rel_canonical' );
 	if ( insightistic_seo_plugin_active() || is_404() || is_search() || is_feed() ) {
 		return;
 	}
-
-	// This fallback owns the canonical on pages where it emits metadata.
-	remove_action( 'wp_head', 'rel_canonical' );
 	$title = insightistic_seo_title();
 	$desc  = insightistic_seo_description();
 	$url   = insightistic_seo_canonical_url();
@@ -160,10 +163,31 @@ function insightistic_output_discovery_links() {
 }
 add_action( 'wp_head', 'insightistic_output_discovery_links', 2 );
 
+/**
+ * Also enforce staging noindex in HTTP responses (XML, HTML, 404 and pages
+ * whose SEO plugins do not render WordPress' wp_robots).
+ */
+function insightistic_editorial_is_staging() {
+	$host = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+	return 'staging' === wp_get_environment_type() || 'staging.insightistic.com' === $host;
+}
+add_filter( 'wp_headers', function ( $headers ) {
+	if ( insightistic_editorial_is_staging() ) {
+		$headers['X-Robots-Tag'] = 'noindex, nofollow';
+	}
+	return $headers;
+}, 99 );
+
 /** Noindex utility/search/duplicate states that should not compete in SERPs. */
 add_filter(
 	'wp_robots',
 	function ( $robots ) {
+		if ( insightistic_editorial_is_staging() ) {
+			unset( $robots['index'], $robots['follow'] );
+			$robots['noindex']  = true;
+			$robots['nofollow'] = true;
+			return $robots;
+		}
 		if ( is_search() || is_404() || is_author() || is_date() || is_feed() || is_paged() ) {
 			$robots['noindex'] = true;
 			$robots['follow']  = true;
@@ -200,11 +224,9 @@ function insightistic_schema_graph() {
 	}
 
 	if ( ! is_front_page() && ! is_404() && ! is_search() ) {
-		$items = array( array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => home_url( '/' ) ) );
-		if ( is_singular() ) {
-			$items[] = array( '@type' => 'ListItem', 'position' => 2, 'name' => get_the_title(), 'item' => get_permalink() );
-		} elseif ( is_archive() || is_home() ) {
-			$items[] = array( '@type' => 'ListItem', 'position' => 2, 'name' => wp_strip_all_tags( get_the_archive_title() ), 'item' => insightistic_seo_canonical_url() );
+		$items = array();
+		foreach ( insightistic_breadcrumb_items() as $index => $crumb ) {
+			$items[] = array( '@type' => 'ListItem', 'position' => $index + 1, 'name' => $crumb['name'], 'item' => $crumb['url'] );
 		}
 		$nodes[] = array( '@type' => 'BreadcrumbList', '@id' => insightistic_seo_canonical_url() . '#breadcrumb', 'itemListElement' => $items );
 	}

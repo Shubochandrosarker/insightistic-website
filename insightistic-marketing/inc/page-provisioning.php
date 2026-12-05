@@ -13,6 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function insightistic_provision_public_pages() {
 	$pages = array(
+		'blog'                  => array( 'Blog', 'page-templates/template-blog.php' ),
+		'about'                 => array( 'About', 'page-templates/template-about.php' ),
+		'ai-insights'           => array( 'AI Insights', 'page-templates/template-ai-insights.php' ),
+		'contact'               => array( 'Contact', 'page-templates/template-contact.php' ),
+		'reports'               => array( 'Reports', 'page-templates/template-reports.php' ),
+		'security'              => array( 'Security', 'page-templates/template-security.php' ),
+		'why-insightistic'      => array( 'Why Insightistic', 'page-templates/template-why-insightistic.php' ),
+		'woocommerce-analytics' => array( 'WooCommerce Analytics', 'page-templates/template-woocommerce-analytics.php' ),
 		'features'              => array( 'Features', 'page-templates/template-features.php' ),
 		'integrations'          => array( 'Integrations', 'page-templates/template-integrations.php' ),
 		'traffic-analytics'    => array( 'Traffic Analytics', 'page-templates/template-traffic-analytics.php' ),
@@ -36,6 +44,10 @@ function insightistic_provision_public_pages() {
 	$success = true;
 
 	foreach ( $pages as $slug => $page ) {
+		// A deliberately assigned posts page at another URL takes priority.
+		if ( 'blog' === $slug && get_option( 'page_for_posts' ) && ! get_page_by_path( 'blog', OBJECT, 'page' ) ) {
+			continue;
+		}
 		$existing = get_page_by_path( $slug, OBJECT, 'page' );
 		$page_id  = $existing ? (int) $existing->ID : wp_insert_post(
 			array(
@@ -53,7 +65,8 @@ function insightistic_provision_public_pages() {
 		}
 
 		$current_template = get_page_template_slug( $page_id );
-		if ( ! $current_template || 'default' === $current_template ) {
+		// Preserve intentionally authored pages already published on the default template.
+		if ( ( ! $current_template || 'default' === $current_template ) && ( ! $existing || '' === trim( $existing->post_content ) ) ) {
 			update_post_meta( $page_id, '_wp_page_template', $page[1] );
 		}
 	}
@@ -75,7 +88,7 @@ add_action(
  * template assignments without overwriting page content.
  */
 function insightistic_maybe_provision_public_pages() {
-	$version = '2026-09-14-integrations-footer';
+	$version = '2026-12-05-editorial-routes';
 
 	if ( $version === get_option( 'insightistic_public_pages_version' ) ) {
 		return;
