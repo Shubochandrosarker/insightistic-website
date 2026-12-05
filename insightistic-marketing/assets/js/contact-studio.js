@@ -16,7 +16,7 @@
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		if (submit.disabled || !form.reportValidity()) return;
-		const destination = new URL(form.action, window.location.href);
+		const destination = new URL(form.getAttribute('action'), window.location.href);
 		if (destination.origin !== window.location.origin) {
 			status.textContent = status.dataset.defaultError;
 			status.dataset.result = 'error';
