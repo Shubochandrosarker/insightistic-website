@@ -43,6 +43,10 @@ add_action(
 			wp_enqueue_style( 'insightistic-editorial', $css . '/editorial.css', array( 'insightistic-marketing-design' ), $ver );
 		}
 
+		if ( is_page( 'contact' ) || is_page_template( 'page-templates/template-contact.php' ) ) {
+			wp_enqueue_style( 'insightistic-contact-studio', $css . '/contact-studio.css', array( 'insightistic-marketing-design' ), $ver );
+			wp_enqueue_script( 'insightistic-contact-studio', $js . '/contact-studio.js', array(), $ver, true );
+		}
 		// Pricing comparison assets belong to the dedicated pricing page.
 		if ( is_page_template( 'page-templates/template-pricing.php' ) || is_page( 'pricing' ) ) {
 			wp_enqueue_script( 'insightistic-pricing-toggle', $js . '/pricing-toggle.js', array(), $ver, true );
@@ -61,7 +65,7 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	function ( $tag, $handle ) {
-		if ( in_array( $handle, array( 'insightistic-theme', 'insightistic-pricing-toggle', 'insightistic-promo-bar', 'insightistic-public-overview' ), true ) ) {
+		if ( in_array( $handle, array( 'insightistic-theme', 'insightistic-pricing-toggle', 'insightistic-promo-bar', 'insightistic-public-overview', 'insightistic-contact-studio' ), true ) ) {
 			// The navigation and pricing controls must be interactive on the first
 			// tap. Airlift's delayed-JS loader and Cloudflare Rocket Loader can
 			// otherwise process the same tag in sequence and leave it with a
