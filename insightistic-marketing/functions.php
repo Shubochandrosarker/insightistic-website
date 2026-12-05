@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Keep the marketing theme's cache-busting version separate from the
 // Insightistic Connector plugin's global version constant.
-define( 'INSIGHTISTIC_MARKETING_VERSION', '1.8.1' );
+define( 'INSIGHTISTIC_MARKETING_VERSION', '1.8.2' );
 define( 'INSIGHTISTIC_DIR', get_template_directory() );
 define( 'INSIGHTISTIC_URI', get_template_directory_uri() );
 
@@ -32,6 +32,7 @@ $insightistic_modules = array(
 	'/inc/page-provisioning.php', // idempotent public page/template setup
 	'/inc/formistic-provisioning.php', // auto-creates the 4 builder forms (spec §16.3)
 	'/inc/seo.php',            // canonical + Open Graph/Twitter meta, resource hints
+	'/inc/contact-preview.php', // isolated contact validation; never sends mail
 	'/inc/editorial.php',      // post outline, banners and recommendations
 	'/inc/template-tags.php',  // reusable output (breadcrumbs, meta, pagination)
 	'/inc/cpt.php',            // optional testimonial CPT
@@ -87,6 +88,9 @@ add_filter(
 			'lifetime-deal' => 'page-templates/template-lifetime-deal.php',
 		);
 
+		if ( insightistic_contact_is_preview() ) {
+			$forced_templates['contact'] = 'page-templates/template-contact.php';
+		}
 		foreach ( $forced_templates as $slug => $relative_template ) {
 			if ( is_page( $slug ) ) {
 				$route_template = INSIGHTISTIC_DIR . '/' . $relative_template;
