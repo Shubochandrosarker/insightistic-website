@@ -487,19 +487,19 @@ function insightistic_plan_feature_label( $slug ) {
 /** Audited fallback mirrors insightistic-api/config/commercial.php 2026-10-14. */
 function insightistic_public_catalog_fallback() {
 	return array(
-		'version' => '2026-10-14',
-		'trial_days' => 14,
+		'version' => '2026-12-19',
+		'trial_days' => 7,
 		'free' => array(
 			'slug' => 'free', 'name' => 'Free Connected', 'tagline' => 'Start with the free plugin and one connected site.',
 			'monthly' => '$0', 'yearly' => '$0', 'featured' => false,
 			'features' => array( 'Basic connected-cloud access', '10 basic AI insights per month', '1,000 AI credits per month' ),
-			'limits' => array( 'sites' => 1, 'team_seats' => 1, 'crawl_pages' => 0, 'browser_minutes' => 0, 'keywords' => 0, 'ai_requests' => 10, 'ai_credits' => 1000, 'reports' => 0 ),
+			'limits' => array( 'sites' => 1, 'team_seats' => 1, 'crawl_pages' => 0, 'browser_minutes' => 0, 'keywords' => 3, 'ai_requests' => 10, 'ai_credits' => 1000, 'reports' => 0 ),
 		),
 		'plans' => array(
-			array( 'slug' => 'starter', 'name' => 'Starter', 'tagline' => 'For small WooCommerce stores finding their footing.', 'monthly' => '$29', 'yearly' => '$290', 'features' => array( 'Revenue & order analytics', 'SEO analytics', 'AI business insights', '1 connected site' ), 'featured' => false, 'limits' => array( 'sites' => 1, 'team_seats' => 1, 'crawl_pages' => 20000, 'browser_minutes' => 30, 'keywords' => 150, 'ai_requests' => 50, 'ai_credits' => 5000, 'reports' => 10 ) ),
-			array( 'slug' => 'growth', 'name' => 'Growth', 'tagline' => 'For growing WooCommerce businesses that want answers.', 'monthly' => '$69', 'yearly' => '$690', 'features' => array( 'Full cloud WooCommerce analytics', 'Advanced email audit automation', 'Branded PDF reports', 'Scheduled reports', '3 connected sites' ), 'featured' => true, 'limits' => array( 'sites' => 3, 'team_seats' => 3, 'crawl_pages' => 80000, 'browser_minutes' => 120, 'keywords' => 500, 'ai_requests' => 200, 'ai_credits' => 15000, 'reports' => 40 ) ),
-			array( 'slug' => 'agency', 'name' => 'Agency', 'tagline' => 'For agencies managing multiple client stores.', 'monthly' => '$149', 'yearly' => '$1,490', 'features' => array( 'Agency white-label reporting', 'White-label dashboard', 'Advanced team access', 'Priority support', '10 connected sites' ), 'featured' => false, 'limits' => array( 'sites' => 10, 'team_seats' => 10, 'crawl_pages' => 250000, 'browser_minutes' => 300, 'keywords' => 1500, 'ai_requests' => 600, 'ai_credits' => 40000, 'reports' => 150 ) ),
-			array( 'slug' => 'agency_pro', 'name' => 'Agency Pro', 'tagline' => 'For established agencies that need more room to scale.', 'monthly' => '$299', 'yearly' => '$2,990', 'features' => array( 'Custom branded dashboard domain', 'Higher usage allowances', 'Larger agency portfolio', 'Expanded team capacity', '30 connected sites' ), 'featured' => false, 'limits' => array( 'sites' => 30, 'team_seats' => 25, 'crawl_pages' => 600000, 'browser_minutes' => 600, 'keywords' => 5000, 'ai_requests' => 1500, 'ai_credits' => 100000, 'reports' => 500 ) ),
+			array( 'slug' => 'starter', 'name' => 'Starter', 'tagline' => 'For small WooCommerce stores finding their footing.', 'monthly' => '$29', 'yearly' => '$290', 'features' => array( 'Revenue & order analytics', 'SEO analytics', 'AI business insights', '1 connected site' ), 'featured' => false, 'limits' => array( 'sites' => 1, 'team_seats' => 1, 'crawl_pages' => 20000, 'browser_minutes' => 30, 'keywords' => 30, 'ai_requests' => 50, 'ai_credits' => 5000, 'reports' => 10 ) ),
+			array( 'slug' => 'growth', 'name' => 'Growth', 'tagline' => 'For growing WooCommerce businesses that want answers.', 'monthly' => '$69', 'yearly' => '$690', 'features' => array( 'Full cloud WooCommerce analytics', 'Advanced email audit automation', 'Branded PDF reports', 'Scheduled reports', '3 connected sites' ), 'featured' => true, 'limits' => array( 'sites' => 3, 'team_seats' => 3, 'crawl_pages' => 80000, 'browser_minutes' => 120, 'keywords' => 100, 'ai_requests' => 200, 'ai_credits' => 15000, 'reports' => 40 ) ),
+			array( 'slug' => 'agency', 'name' => 'Agency', 'tagline' => 'For agencies managing multiple client stores.', 'monthly' => '$149', 'yearly' => '$1,490', 'features' => array( 'Agency white-label reporting', 'White-label dashboard', 'Advanced team access', 'Priority support', '10 connected sites' ), 'featured' => false, 'limits' => array( 'sites' => 10, 'team_seats' => 10, 'crawl_pages' => 250000, 'browser_minutes' => 300, 'keywords' => 250, 'ai_requests' => 600, 'ai_credits' => 40000, 'reports' => 150 ) ),
+			array( 'slug' => 'agency_pro', 'name' => 'Agency Pro', 'tagline' => 'For established agencies that need more room to scale.', 'monthly' => '$299', 'yearly' => '$2,990', 'features' => array( 'Custom branded dashboard domain', 'Higher usage allowances', 'Larger agency portfolio', 'Expanded team capacity', '30 connected sites' ), 'featured' => false, 'limits' => array( 'sites' => 30, 'team_seats' => 25, 'crawl_pages' => 600000, 'browser_minutes' => 600, 'keywords' => 600, 'ai_requests' => 1500, 'ai_credits' => 100000, 'reports' => 500 ) ),
 		),
 		'ltd' => array(
 			'campaign' => array( 'state' => 'unknown', 'sold_out' => false, 'maximum_sales' => 100 ),
@@ -542,11 +542,11 @@ function insightistic_faqs() {
 	$faqs = array(
 		array( 'q' => 'What is Insightistic?', 'a' => 'Insightistic is an AI-powered business analytics platform for WordPress and WooCommerce websites. It helps store owners, agencies and teams understand revenue, orders, products, customers and AI-powered business insights from one clean dashboard.' ),
 		array( 'q' => 'Is Insightistic only for WooCommerce?', 'a' => 'Insightistic is focused on WooCommerce analytics and WordPress-powered businesses. WooCommerce stores get the most value because Insightistic can analyze revenue, orders, products, customers and refunds.' ),
-		array( 'q' => 'How does a store connect?', 'a' => 'Already running the free Insightistic WordPress plugin? Create an account, paste the license key into Insightistic → License on your site, and it syncs automatically — no separate install. Not running that plugin? Add a site in the dashboard, copy the connector token, install the standalone Insightistic connector plugin, paste the API URL and token, connect, and run the first sync.' ),
+		array( 'q' => 'How does a store connect?', 'a' => 'Start with the main Insightistic WordPress plugin. To connect your site to a hosted workspace, follow the account setup and plugin license instructions in Insightistic. If the main plugin is already installed, you do not need a second plugin for the usual connection.' ),
 		array( 'q' => 'Is my data secure?', 'a' => 'Yes. Every sync uses signed, secure communication and only sends the business analytics data needed. It does not collect or store customer payment card details.' ),
 		array( 'q' => 'Can agencies use Insightistic?', 'a' => 'Yes. Agencies can manage multiple client stores, generate branded reports, monitor performance and provide client-facing dashboards with white-label options.' ),
-		array( 'q' => 'Is there a free way to start?', 'a' => 'Yes. Install the free Insightistic WordPress plugin, connect a free Insightistic account and use the Free Connected tier for one cloud-connected site and 10 basic AI insights per month. It is a free tier, not a 14-day trial.' ),
-		array( 'q' => 'How do paid trials and AI credits work?', 'a' => 'The current catalog lists a 14-day paid-plan trial. Paid plans include monthly AI credits and standard AI allowances; additional 5,000, 20,000 and 50,000 credit packs are available when the account needs more usage.' ),
+		array( 'q' => 'Is there a free way to start?', 'a' => 'Yes. Install the free Insightistic WordPress plugin, connect a free Insightistic account and use the Free Connected tier for one cloud-connected site and 10 basic AI insights per month. It is a free tier, not a paid-plan trial.' ),
+		array( 'q' => 'How do paid trials and AI credits work?', 'a' => 'The paid subscription trial and monthly allowances are listed on the pricing page. Free Connected remains a separate free tier. Check your account for available credit packs and eligible AI actions.' ),
 	);
 
 	return apply_filters( 'insightistic_faqs', $faqs );
