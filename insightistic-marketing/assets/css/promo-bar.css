@@ -9,7 +9,6 @@
 :root {
 	--ins-promo-navy: #0f1230;
 	--ins-promo-gold: #f5c451;
-	--ins-promo-gold-soft: rgba(245, 196, 81, 0.16);
 }
 
 .ins-promo-bar {
@@ -45,7 +44,7 @@
 	font-weight: 800;
 	letter-spacing: 0.09em;
 	text-transform: uppercase;
-	animation: ins-promo-shimmer 3.2s ease-in-out infinite;
+	animation: ins-promo-shimmer 1.2s ease-out 1;
 }
 
 .ins-promo-bar__text {
@@ -65,33 +64,6 @@
 .ins-promo-bar__sub {
 	color: rgba(255, 255, 255, 0.72);
 	font-size: 12px;
-}
-
-.ins-promo-bar__countdown {
-	display: none;
-	align-items: center;
-	gap: 6px;
-	flex: 0 0 auto;
-	padding: 3px 9px;
-	border-radius: 8px;
-	background: var(--ins-promo-gold-soft);
-	color: var(--ins-promo-gold);
-	font-variant-numeric: tabular-nums;
-	font-weight: 700;
-	letter-spacing: 0.02em;
-}
-
-.ins-promo-bar__countdown[hidden] {
-	display: none;
-}
-
-.ins-promo-bar__countdown:not([hidden]) {
-	display: inline-flex;
-}
-
-.ins-promo-bar__countdown-label {
-	font-weight: 500;
-	opacity: 0.85;
 }
 
 .ins-promo-bar__cta {
@@ -136,21 +108,24 @@
 	transition: background 160ms ease, color 160ms ease;
 }
 
+.ins-promo-bar__close[hidden] {
+	display: none;
+}
+
 .ins-promo-bar__close:hover,
 .ins-promo-bar__close:focus-visible {
 	background: rgba(255, 255, 255, 0.1);
 	color: #ffffff;
 }
 
-/* Mobile: condensed to badge + CTA, countdown kept but tight. */
+/* Keep the offer label and purchase link visible on narrow screens. */
 @media (max-width: 782px) {
 	.ins-promo-bar__inner {
 		gap: 10px;
 		padding: 8px 12px;
 	}
 
-	.ins-promo-bar__sub,
-	.ins-promo-bar__countdown-label {
+	.ins-promo-bar__sub {
 		display: none;
 	}
 
@@ -163,48 +138,28 @@
 		font-size: 12.5px;
 	}
 
-	.ins-promo-bar__countdown {
-		padding: 2px 7px;
-		font-size: 12px;
-	}
 }
 
 @media (max-width: 520px) {
 	.ins-promo-bar__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto 44px;
-		gap: 6px 8px;
+		gap: 6px;
 	}
 
-	.ins-promo-bar__text,
 	.ins-promo-bar__badge {
 		display: none;
 	}
 
-	.ins-promo-bar__countdown {
-		grid-column: 1;
-		justify-self: start;
-		padding-inline: 4px;
-		white-space: nowrap;
-	}
-
-	.ins-promo-bar__cta {
-		grid-column: 2;
-		margin: 0;
-		min-height: 44px;
-		padding-inline: 7px;
-	}
-
-	.ins-promo-bar__close {
-		grid-column: 3;
-		width: 44px;
-		height: 44px;
+	.ins-promo-bar__text {
+		flex: 1 1 auto;
 	}
 
 	.ins-promo-bar__cta,
-	.ins-promo-bar__close,
-	.ins-promo-bar__countdown {
-		grid-row: 1;
+	.ins-promo-bar__close {
+		min-height: 44px;
+	}
+
+	.ins-promo-bar__close {
+		width: 44px;
 	}
 }
 
