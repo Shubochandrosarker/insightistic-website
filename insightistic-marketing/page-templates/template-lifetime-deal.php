@@ -49,7 +49,7 @@ get_header();
 				</details>
 				<details class="ins-accordion__item">
 					<summary class="ins-accordion__q"><?php esc_html_e( 'How do I activate my purchase?', 'insightistic-marketing' ); ?></summary>
-					<div class="ins-accordion__a"><p><?php esc_html_e( 'Follow the activation steps on the AppSumo purchase. The listing gives 60 days from purchase to activate and does not use a stack of redemption codes.', 'insightistic-marketing' ); ?></p></div>
+					<div class="ins-accordion__a"><p><?php esc_html_e( 'Follow the activation steps on the AppSumo purchase. The listing gives 60 days from purchase to activate. No redemption code or code stacking is required.', 'insightistic-marketing' ); ?></p></div>
 				</details>
 				<details class="ins-accordion__item">
 					<summary class="ins-accordion__q"><?php esc_html_e( 'Where should I check today’s price, refunds and tier changes?', 'insightistic-marketing' ); ?></summary>
