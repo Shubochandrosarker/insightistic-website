@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Keep the marketing theme's cache-busting version separate from the
 // Insightistic Connector plugin's global version constant.
-define( 'INSIGHTISTIC_MARKETING_VERSION', '1.8.1' );
+define( 'INSIGHTISTIC_MARKETING_VERSION', '1.9.1' );
 define( 'INSIGHTISTIC_DIR', get_template_directory() );
 define( 'INSIGHTISTIC_URI', get_template_directory_uri() );
 
@@ -36,6 +36,7 @@ $insightistic_modules = array(
 	'/inc/template-tags.php',  // reusable output (breadcrumbs, meta, pagination)
 	'/inc/cpt.php',            // optional testimonial CPT
 	'/inc/customizer.php',     // site-owner editable options
+	'/inc/campaign-style.php', // shared V4 assets for standalone marketing templates
 	'/inc/enqueue.php',        // styles + scripts (no jQuery, deferred JS)
 	'/inc/admin.php',          // marketing-site settings page (App/API URLs etc.)
 	'/inc/blocks.php',         // block patterns

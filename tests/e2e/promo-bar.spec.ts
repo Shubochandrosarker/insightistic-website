@@ -2,17 +2,7 @@ import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-/**
- * AppSumo announcement bar.
- *
- * Shuvo's mechanics: a per-visitor EVERGREEN window (8d 23h 59m from first
- * sight, stored in ins_promo_first_seen), dismissal remembered per device, and
- * an expiry that simplifies the bar to badge + CTA instead of showing a dead
- * "expired" banner.
- *
- * The bar markup is injected from the theme partial and its real script is
- * loaded from disk, so this exercises the shipped code rather than a copy.
- */
+/** Date-neutral promotion with persistent dismissal. */
 const PARTIAL = fs.readFileSync(
   path.resolve("insightistic-marketing/template-parts/global/promo-bar.php"),
   "utf8",
@@ -28,15 +18,10 @@ const CSS = fs.readFileSync(
 function barMarkup(): string {
   return `<!doctype html>
   <html><head><style>${CSS}</style></head><body>
-    <div id="ins-promo-bar" class="ins-promo-bar" data-promo-end="" data-promo-expired-copy="The lifetime deal continues — new pricing applies." hidden role="region">
+    <div id="ins-promo-bar" class="ins-promo-bar" hidden role="region">
       <div class="ins-promo-bar__inner">
         <span class="ins-promo-bar__badge">LIFETIME DEAL</span>
-        <p class="ins-promo-bar__text"><span class="ins-promo-bar__headline">Insightistic Lifetime Deal on AppSumo — from $49.</span></p>
-        <span class="ins-promo-bar__countdown" data-promo-countdown hidden>
-          <span class="ins-promo-bar__countdown-label">Ends in</span>
-          <span class="ins-promo-bar__clock" data-promo-clock>—</span>
-        </span>
-        <a class="ins-promo-bar__cta" href="https://appsumo.com/products/insightistic-ai-business-intelligence-w/">Get the Lifetime Deal</a>
+        <a class="ins-promo-bar__cta" href="https://appsumo.com/">Get the Lifetime Deal</a>
         <button type="button" class="ins-promo-bar__close" data-promo-dismiss aria-label="Dismiss">×</button>
       </div>
     </div>
@@ -63,45 +48,12 @@ async function primeVisitedAt(page: import("@playwright/test").Page, seenAt: num
   await page.addScriptTag({ path: SCRIPT });
 }
 
-test("the bar renders with a live countdown inside the evergreen window", async ({ page }) => {
-  await primeVisitedAt(page, Date.now());
-  await page.setContent(barMarkup());
-  await page.addScriptTag({ path: SCRIPT });
-
-  const bar = page.locator("#ins-promo-bar");
-  await expect(bar).toBeVisible();
-
-  const clock = page.locator("[data-promo-clock]");
-  await expect(clock).toHaveText(/\d+d \d+h \d{2}m \d{2}s/);
-
-  // It really ticks: the seconds field changes within a couple of seconds.
-  const first = await clock.textContent();
-  await page.waitForTimeout(2100);
-  expect(await clock.textContent()).not.toBe(first);
-});
-
-test("the countdown starts from the first visit and never resets", async ({ page }) => {
-  const threeDaysAgo = Date.now() - 3 * 24 * 60 * 60 * 1000;
-  await primeVisitedAt(page, threeDaysAgo);
-  await page.setContent(barMarkup());
-  await page.addScriptTag({ path: SCRIPT });
-
-  // 8d 23h 59m minus 3 days → the clock is already inside day 6.
-  await expect(page.locator("[data-promo-clock]")).toHaveText(/^5d /);
-});
-
-test("an expired window keeps badge and CTA and hides only the countdown", async ({ page }) => {
-  const longAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
-  await primeVisitedAt(page, longAgo);
-  await page.setContent(barMarkup());
-  await page.addScriptTag({ path: SCRIPT });
-
+test("the offer remains usable without a visitor deadline", async ({ page }) => {
+  await primeVisitedAt(page, null);
   await expect(page.locator("#ins-promo-bar")).toBeVisible();
-  await expect(page.locator("[data-promo-countdown]")).toBeHidden();
   await expect(page.locator(".ins-promo-bar__cta")).toBeVisible();
-  // The offer line stops claiming a live deal once the hard date passes.
-  await expect(page.locator(".ins-promo-bar__headline"))
-    .toHaveText("The lifetime deal continues — new pricing applies.");
+  expect(PARTIAL).not.toContain("data-promo-countdown");
+  expect(await page.evaluate(() => localStorage.getItem("ins_promo_first_seen"))).toBeNull();
 });
 
 test("dismissing hides the bar and is remembered", async ({ page }) => {
@@ -128,7 +80,7 @@ test("a returning visitor who dismissed never sees the bar again", async ({ page
 test("the partial carries the website tracking slug and the offer copy", async () => {
   expect(PARTIAL).toContain("insightistic_promo_url");
   expect(PARTIAL).toContain("LIFETIME DEAL");
-  expect(PARTIAL).toContain("Agent JOLLY included in every tier");
+  expect(PARTIAL).toContain("Explore current Insightistic lifetime offers");
   expect(PARTIAL).toContain("Get the Lifetime Deal");
 
   const helpers = fs.readFileSync(
@@ -140,9 +92,6 @@ test("the partial carries the website tracking slug and the offer copy", async (
   // Confirmed against the official AppSumo embed snippet (2026-11-25): the deal
   // lives under /pl/, not /products/.
   expect(helpers).toContain("https://appsumo.com/pl/");
-  // Hard close date (Shuvo, 4 Dec 2026 16:00 US Central) is the theme default,
-  // overridable by the JOLLY_PROMO_END constant or the theme mod.
-  expect(helpers).toContain("2026-12-04T16:00:00-06:00");
 });
 
 test("the per-platform link map carries all thirteen tokens", async () => {
