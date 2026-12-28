@@ -24,7 +24,7 @@ $ins_gv_end_iso      = '2026-12-30T06:00:51Z'; // KingSumo ends_at (extended; ve
 $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_path( WP_CONTENT_DIR ), '', wp_normalize_path( __DIR__ ) ) ) );
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"<?php if ( function_exists( 'insightistic_v4_campaign_assets' ) ) { echo ' class="ins-v4" data-theme="paper"'; } ?>>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,6 +33,7 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://www.insightistic.com/giveaway/" />
 
+<meta property="og:image" content="<?php echo esc_url( get_template_directory_uri() . '/assets/images/insightistic-icon.png' ); ?>" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Win 10 Insightistic Tier 5 Lifetime Licenses (worth $4,990)" />
 <meta property="og:description" content="10 winners each get Insightistic Tier 5 for life — AI visibility, rank tracking, Agent JOLLEY and WooCommerce intelligence. Free to enter on KingSumo." />
@@ -57,8 +58,10 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css" />
 <link rel="stylesheet" href="<?php echo esc_url( $ins_gv_base_url . '/landing.css' ); ?>?ver=1.0.0" />
+<?php if ( function_exists( 'insightistic_v4_campaign_assets' ) ) { insightistic_v4_campaign_assets(); } ?>
 </head>
 <body class="ins-gv">
+<?php if ( function_exists( 'insightistic_v4_campaign_control' ) ) { insightistic_v4_campaign_control( 'progress' ); } ?>
 
 <div class="ins-gv__bg" aria-hidden="true"><span class="ins-gv__blob ins-gv__blob--1"></span><span class="ins-gv__blob ins-gv__blob--2"></span><span class="ins-gv__blob ins-gv__blob--3"></span></div>
 
@@ -73,6 +76,7 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
 		<a class="ins-gv__nav-cta" href="https://www.insightistic.com/">Visit Website
 			<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
 		</a>
+		<?php if ( function_exists( 'insightistic_v4_campaign_control' ) ) { insightistic_v4_campaign_control( 'preferences-trigger' ); } ?>
 	</div>
 </nav>
 
@@ -253,5 +257,6 @@ $ins_gv_base_url = untrailingslashit( content_url( str_replace( wp_normalize_pat
 	});
 })();
 </script>
+<?php if ( function_exists( 'insightistic_v4_campaign_control' ) ) { insightistic_v4_campaign_control( 'preferences' ); } ?>
 </body>
 </html>

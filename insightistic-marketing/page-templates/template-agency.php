@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $agency_features = array(
-	array( 'icon' => 'globe', 'title' => 'White-label dashboard', 'text' => 'Your logo, brand colors and custom domain on a client-ready dashboard.' ),
+	array( 'icon' => 'globe', 'title' => 'White-label dashboard', 'text' => 'Agency Pro adds your name, logo and colors to the client portal. Custom domains require DNS verification and an active certificate.' ),
 	array( 'icon' => 'file-text', 'title' => 'Branded PDF reports', 'text' => 'Automated, on-brand reports your clients receive every week or month.' ),
 	array( 'icon' => 'users', 'title' => 'Client viewer access', 'text' => 'Give each client a read-only view scoped to just their own store.' ),
 	array( 'icon' => 'shield', 'title' => 'Team roles', 'text' => 'Owner, admin, analyst and client-viewer roles keep access tidy.' ),
@@ -23,10 +23,10 @@ get_header();
 		<header class="ins-section ins-page-hero">
 			<div class="ins-container ins-narrow ins-center">
 				<p class="ins-eyebrow"><?php esc_html_e( 'For agencies', 'insightistic-marketing' ); ?></p>
-				<h1 class="ins-page-hero__title"><?php echo esc_html( get_the_title() ? get_the_title() : __( 'A white-label analytics workspace for client teams', 'insightistic-marketing' ) ); ?></h1>
-				<?php if ( has_excerpt() ) : ?><p class="ins-lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+				<h1 class="ins-page-hero__title"><?php esc_html_e( 'Client reporting for WordPress agencies', 'insightistic-marketing' ); ?></h1>
+				<p class="ins-lead"><?php echo esc_html( has_excerpt() ? get_the_excerpt() : 'Review each store’s performance, prepare branded reports and give clients access to their own sites.' ); ?></p>
 				<div class="ins-hero__actions ins-center">
-					<a class="ins-btn ins-btn--brand ins-btn--lg" href="<?php echo esc_url( insightistic_register_url( 'agency' ) ); ?>"><?php esc_html_e( 'Start Agency trial', 'insightistic-marketing' ); ?></a>
+					<a class="ins-btn ins-btn--brand ins-btn--lg" href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Compare agency plans', 'insightistic-marketing' ); ?></a>
 				</div>
 			</div>
 		</header>

@@ -14,6 +14,10 @@ get_header();
 		<?php
 		$restricted = post_password_required();
 		$content = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) );
+        // The template supplies the page title. Keep in-article headings in the outline.
+        if ( ! $restricted && false !== stripos( $content, '<h1' ) ) {
+            $content = preg_replace( '~<(/?)h1(?=[\s>])~i', '<$1h2', $content );
+        }
 		list( $content, $outline ) = $restricted ? array( $content, array() ) : insightistic_editorial_outline( $content );
 		$cards = $restricted ? array() : insightistic_editorial_cards( get_the_ID() );
 		$categories = get_the_category();

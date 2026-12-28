@@ -1,6 +1,6 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"<?php if ( function_exists( 'insightistic_v4_campaign_assets' ) ) { echo ' class="ins-v4" data-theme="paper"'; } ?>>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -272,8 +272,10 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
 </style>
+<?php if ( function_exists( 'insightistic_v4_campaign_assets' ) ) { insightistic_v4_campaign_assets(); } ?>
 </head>
-<body class="noise">
+<body class="noise ins-blackfriday">
+<?php if ( function_exists( 'insightistic_v4_campaign_control' ) ) { insightistic_v4_campaign_control( 'progress' ); } ?>
 
 <header id="site-header" class="sticky top-0 z-50">
 <!-- ================= TOP PROMO BAR ================= -->
@@ -313,6 +315,7 @@
       <a href="#pricing" class="btn-primary inline-flex items-center min-h-[44px] text-white text-sm font-semibold px-3 lg:px-4 py-2 rounded-xl">
         <span class="md:hidden">Tiers</span><span class="hidden md:inline">Compare tiers →</span>
       </a>
+      <?php if ( function_exists( 'insightistic_v4_campaign_control' ) ) { insightistic_v4_campaign_control( 'preferences-trigger' ); } ?>
       <details class="page-menu md:hidden">
         <summary class="grid w-11 h-11 place-items-center cursor-pointer list-none rounded-xl border border-white/20">
           <span class="sr-only">Page menu</span><span aria-hidden="true">☰</span>
@@ -1426,5 +1429,6 @@
     pc.appendChild(p);
   }
 </script>
+<?php if ( function_exists( 'insightistic_v4_campaign_control' ) ) { insightistic_v4_campaign_control( 'preferences' ); } ?>
 </body>
 </html>

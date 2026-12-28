@@ -1,0 +1,86 @@
+/* These are standalone HTML documents. Retain their campaign content and layouts. */
+.ins-v4 .ins-gv,
+.ins-v4 .ins-blackfriday {
+  background: var(--v4-aurora), var(--v4-bg);
+  color: var(--v4-text);
+  font-family: var(--v4-font);
+}
+.ins-v4 :is(.ins-gv, .ins-blackfriday) :is(h1, h2, h3, h4) {
+  font-family: var(--v4-display);
+}
+.ins-v4 .ins-gv {
+  --gv-card: var(--v4-surface);
+  --gv-line: var(--v4-line);
+  --gv-muted: var(--v4-muted);
+}
+.ins-v4 .ins-gv__nav-inner { gap: .5rem; }
+.ins-v4 .ins-gv__nav-cta { margin-inline-start: auto; min-height: 44px; }
+.ins-v4 .ins-gv__bg { display: none; }
+.ins-v4 :is(.ins-gv__nav, .ins-gv__footer, .ins-gv__prize-card, .ins-gv__cd-box) {
+  background: var(--v4-surface);
+  border-color: var(--v4-line);
+  box-shadow: none;
+}
+.ins-v4 .ins-gv :is(h1, h2, h3, h4, strong, summary, .ins-gv__brand, .ins-gv__cd-box span) { color: var(--v4-text); }
+.ins-v4 .ins-gv :is(.ins-gv__grad, .ins-gv__prize-stats dd) {
+  background: none;
+  color: var(--v4-link);
+  -webkit-text-fill-color: currentColor;
+}
+.ins-v4 .ins-gv :is(.ins-gv__badge, .ins-gv__feature-ic) { border-color: var(--v4-line); background: var(--v4-soft); color: var(--v4-link); }
+.ins-v4 .ins-gv :is(.ins-gv__flame, .ins-gv__step-num, .ins-gv__prize-medal, .ins-gv__brand-mark, .ins-gv__btn, .ins-gv__nav-cta) {
+  background: var(--v4-accent);
+  color: var(--v4-strong);
+  box-shadow: none;
+}
+.ins-v4 .ins-gv .ins-gv__btn--ghost { background: var(--v4-surface); color: var(--v4-text); }
+.ins-v4 .ins-gv :is(.ins-gv__link, .ins-gv__footer a:hover), .ins-v4 .ins-gv__faq summary::before { color: var(--v4-link); }
+.ins-v4 .ins-gv__ended { color: var(--v4-warn); }
+.ins-v4 .ins-gv__title { font-size: clamp(2rem, 7vw, 4.5rem); }
+
+.ins-v4 .ins-blackfriday :is(nav, .page-menu-panel, .card, .cd-box) {
+  background: var(--v4-surface);
+  border-color: var(--v4-line);
+  color: var(--v4-text);
+}
+.ins-v4 .ins-blackfriday :is(nav a, footer a, h1, h2, h3, h4) { color: var(--v4-text); }
+.ins-v4 .ins-blackfriday :is(header nav, footer) [class*="text-white/"] { color: var(--v4-muted); }
+.ins-v4 .ins-blackfriday :is(section, footer) [class*="text-white/"],
+.ins-v4 .ins-blackfriday #measurement-preferences [class*="text-white/"] { color: var(--v4-muted); }
+.ins-v4 .ins-blackfriday :is(.gold-text, .red-text) { background: none; color: var(--v4-link); }
+.ins-v4 .ins-blackfriday :is(section strong.text-white, section [class*="text-yellow-"]) { color: var(--v4-link); }
+.ins-v4 .ins-blackfriday .particle { opacity: .25; }
+.ins-v4 .ins-blackfriday .card-glow::before { opacity: .25; }
+.ins-v4 .ins-blackfriday .mono { font-family: var(--v4-mono); }
+.ins-v4 .ins-blackfriday #measurement-preferences {
+  border-color: var(--v4-line-strong);
+  border-radius: 24px;
+  box-shadow: var(--v4-shadow);
+}
+.ins-v4 .ins-blackfriday #measurement-preferences button { min-height: 44px; border-radius: 999px; }
+.ins-v4 .ins-blackfriday #measurement-preferences button[value="reject"] { border-color: var(--v4-line-strong); }
+.ins-v4 .ins-blackfriday .bg-aurora { background: var(--v4-aurora), var(--v4-band); }
+.ins-v4 .ins-blackfriday :is(.btn-primary, .btn-primary:hover, .btn-gold, .btn-gold:hover) {
+  background: var(--v4-accent);
+  color: var(--v4-strong);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.ins-v4 .ins-blackfriday .btn-ghost { border-color: var(--v4-line-strong); color: var(--v4-text); border-radius: 999px; }
+
+.ins-v4[data-motion="off"] :is(.ins-gv, .ins-blackfriday) *,
+.ins-v4[data-motion="off"] :is(.ins-gv, .ins-blackfriday) *::before,
+.ins-v4[data-motion="off"] :is(.ins-gv, .ins-blackfriday) *::after {
+  animation: none;
+  transition: none;
+}
+.ins-v4[data-motion="off"] .ins-blackfriday .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ins-v4 .ins-blackfriday .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 380px) {
+  .ins-v4 .ins-gv__nav-inner { padding-inline: 10px; }
+  .ins-v4 .ins-gv__nav-cta { padding-inline: 9px; }
+  .ins-v4 .ins-blackfriday nav > div { padding-inline: 10px; gap: .35rem; }
+  .ins-v4 .ins-blackfriday nav .btn-primary { padding-inline: .55rem; }
+}

@@ -26,7 +26,10 @@ add_action(
 		wp_enqueue_style( 'insightistic-theme', $css . '/theme.css', array(), $ver );
 		wp_enqueue_style( 'insightistic-blocks', $css . '/blocks.css', array( 'insightistic-theme' ), $ver );
 		wp_enqueue_style( 'insightistic-responsive', $css . '/responsive.css', array( 'insightistic-theme' ), $ver );
-		wp_enqueue_style( 'insightistic-marketing-design', $css . '/marketing-design.css', array( 'insightistic-responsive' ), $ver );
+		wp_enqueue_style( 'insightistic-v4-foundation', $css . '/v4-foundation.css', array(), $ver );
+		wp_enqueue_style( 'insightistic-marketing-design', $css . '/marketing-design.css', array( 'insightistic-responsive', 'insightistic-v4-foundation' ), $ver );
+		// Initialize the saved display theme before the first paint.
+		wp_enqueue_script( 'insightistic-v4-preferences', $js . '/v4-preferences.js', array(), $ver );
 
 		// Core theme JS (mobile menu, FAQ accordion, header on scroll).
 		wp_enqueue_script( 'insightistic-theme', $js . '/theme.js', array(), $ver, true );
@@ -61,7 +64,7 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	function ( $tag, $handle ) {
-		if ( in_array( $handle, array( 'insightistic-theme', 'insightistic-pricing-toggle', 'insightistic-promo-bar', 'insightistic-public-overview' ), true ) ) {
+		if ( in_array( $handle, array( 'insightistic-v4-preferences', 'insightistic-theme', 'insightistic-pricing-toggle', 'insightistic-promo-bar', 'insightistic-public-overview' ), true ) ) {
 			// The navigation and pricing controls must be interactive on the first
 			// tap. Airlift's delayed-JS loader and Cloudflare Rocket Loader can
 			// otherwise process the same tag in sequence and leave it with a
@@ -77,7 +80,7 @@ add_filter(
 			if ( '' !== $optimizer_attributes ) {
 				$tag = str_replace( '<script ', '<script' . $optimizer_attributes . ' ', $tag );
 			}
-			if ( false === strpos( $tag, ' defer' ) ) {
+			if ( 'insightistic-v4-preferences' !== $handle && false === strpos( $tag, ' defer' ) ) {
 				$tag = str_replace( ' src', ' defer src', $tag );
 			}
 		}

@@ -59,6 +59,9 @@ function insightistic_seo_page_defaults() {
 }
 
 function insightistic_seo_description() {
+    if ( is_singular() && post_password_required() ) {
+        return 'This resource requires access from its publisher.';
+    }
 	if ( is_front_page() ) {
 		return insightistic_seo_page_defaults()[''][1];
 	}
@@ -71,6 +74,20 @@ function insightistic_seo_description() {
 		if ( isset( $defaults[ $slug ] ) ) {
 			return $defaults[ $slug ][1];
 		}
+        if ( ! has_excerpt() ) {
+            $summaries = array(
+                'ai-powered-wordpress-analytics-a-smarter-way-to-grow' => 'Learn how to use AI with WordPress analytics to interpret traffic patterns, investigate changes and choose what to improve next.',
+                'ecommerce-kpis-track-and-grow-with-insightistic' => 'Choose ecommerce KPIs for your WooCommerce store and use revenue, orders and customer activity to understand changes in performance.',
+                'white-label-seo-reporting-for-agencies-insightistic' => 'Plan a client SEO report with your agency branding, clear search metrics and recommended actions for the next reporting period.',
+                'jolly-podcast' => 'Explore the Insightistic podcast on WordPress analytics, SEO and the role of AI in reviewing business performance.',
+                'blackfriday' => 'Review the Insightistic campaign page and check the current pricing and availability of analytics tools for WordPress and WooCommerce.',
+            );
+            if ( isset( $summaries[ $slug ] ) ) {
+                return $summaries[ $slug ];
+            }
+            $text = wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', get_queried_object_id() ) ), true );
+            return $text ? wp_trim_words( $text, 28, '…' ) : sprintf( 'Explore %s and related Insightistic resources and support.', wp_strip_all_tags( get_the_title() ) );
+        }
 		if ( has_excerpt() ) {
 			return wp_trim_words( wp_strip_all_tags( get_the_excerpt() ), 30, '…' );
 		}
@@ -130,10 +147,10 @@ function insightistic_output_seo_meta() {
 	$title = insightistic_seo_title();
 	$desc  = insightistic_seo_description();
 	$url   = insightistic_seo_canonical_url();
-	$image = '';
+	$image = insightistic_asset_url( 'assets/images/insightistic-icon.png' );
 	if ( is_singular() && has_post_thumbnail() ) {
 		$src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
-		$image = $src ? $src[0] : '';
+		$image = $src ? $src[0] : $image;
 	}
 
 	printf( "<link rel=\"canonical\" href=\"%s\">\n", esc_url( $url ) );
@@ -207,7 +224,7 @@ function insightistic_schema_graph() {
 	$visible_plans = (array) ( $catalog['plans'] ?? array() );
 	foreach ( $visible_plans as $plan ) {
 		$price = preg_replace( '/[^0-9.]/', '', (string) ( $plan['monthly'] ?? '' ) );
-		if ( '' !== $price ) {
+		if ( is_page( 'pricing' ) && '' !== $price ) {
 			$offers[] = array( '@type' => 'Offer', 'name' => $plan['name'], 'price' => $price, 'priceCurrency' => 'USD', 'url' => home_url( '/pricing/' ), 'availability' => 'https://schema.org/InStock' );
 		}
 	}

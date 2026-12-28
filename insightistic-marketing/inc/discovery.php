@@ -65,13 +65,16 @@ function insightistic_discovery_url( $path = '' ) {
 }
 
 function insightistic_discovery_public_pages() {
-	return get_pages(
+	$pages = get_pages(
 		array(
 			'post_status' => 'publish',
 			'sort_column' => 'menu_order,post_title',
-			'exclude'     => get_option( 'page_for_posts' ),
+			'exclude'     => get_option( 'page_on_front' ),
 		)
 	);
+    return array_filter( $pages, static function ( $page ) {
+        return '' === $page->post_password && get_permalink( $page ) !== home_url( '/' );
+    } );
 }
 
 /**
@@ -129,7 +132,7 @@ function insightistic_discovery_emit_url( $url, $modified = '' ) {
 function insightistic_emit_sitemap_index() {
 	insightistic_discovery_emit_xml_header();
 	echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-	foreach ( array( 'pages', 'posts', 'taxonomies', 'deal' ) as $type ) {
+	foreach ( array( 'pages', 'posts', 'taxonomies' ) as $type ) {
 		echo '<sitemap><loc>' . insightistic_xml_text( insightistic_discovery_url( 'sitemap-' . $type . '.xml' ) ) . '</loc></sitemap>';
 	}
 	echo '</sitemapindex>';
@@ -148,6 +151,9 @@ function insightistic_emit_pages_sitemap() {
 	insightistic_discovery_emit_xml_header();
 	echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 	insightistic_discovery_emit_url( home_url( '/' ) );
+    if ( ! get_page_by_path( 'developers' ) ) {
+        insightistic_discovery_emit_url( home_url( '/developers/' ) );
+    }
 	foreach ( insightistic_discovery_public_pages() as $page ) {
 		insightistic_discovery_emit_url( get_permalink( $page ), get_post_modified_time( 'c', true, $page ) );
 	}
@@ -157,7 +163,7 @@ function insightistic_emit_pages_sitemap() {
 function insightistic_emit_posts_sitemap() {
 	insightistic_discovery_emit_xml_header();
 	echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-	$posts = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 500, 'orderby' => 'modified', 'order' => 'DESC', 'no_found_rows' => true ) );
+	$posts = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 500, 'orderby' => 'modified', 'order' => 'DESC', 'no_found_rows' => true ) );
 	foreach ( $posts as $post ) {
 		insightistic_discovery_emit_url( get_permalink( $post ), get_post_modified_time( 'c', true, $post ) );
 	}
@@ -212,16 +218,12 @@ function insightistic_emit_llms( $full = false ) {
 		echo '- [' . $topic['title'] . '](' . $topic['url'] . '): ' . $topic['description'] . "\n";
 	}
 
-	$catalog = insightistic_public_catalog();
-	echo "\n## Current commercial reference\n\n";
-	echo '- Free Connected: $0, one connected site, 10 basic AI insights per month and 1,000 monthly AI credits.' . "\n";
-	foreach ( (array) ( $catalog['plans'] ?? array() ) as $plan ) {
-		echo '- ' . $plan['name'] . ': ' . $plan['monthly'] . '/month or ' . $plan['yearly'] . ' billed annually; ' . (int) $plan['limits']['sites'] . ' site(s), ' . (int) $plan['limits']['team_seats'] . ' team seat(s), and ' . number_format_i18n( (int) $plan['limits']['ai_credits'] ) . ' monthly AI credits.' . "\n";
-	}
-	echo '- Insight Credit packs: 5,000 for $15, 20,000 for $49, and 50,000 for $99.' . "\n";
-	echo '- Founding Angel: three one-time tiers are documented on the lifetime page; availability is confirmed by the application campaign state, not by this file.' . "\n";
-
-	echo "\n## Primary routes\n\n";
+    echo "\n## How to use Insightistic\n\n";
+    echo "- Connect website and search data to review traffic, rankings, store performance and site health. The data available depends on connected sources.\n";
+    echo "- Agent JOLLEY helps interpret changes. Review the underlying evidence before acting on a recommendation.\n";
+    echo "- The homepage shows illustrative examples. Sign in to view private workspace data.\n";
+    echo "- Check the pricing page and individual offer terms for current availability and limits.\n";
+    echo "\n## Primary routes\n\n";
 	$routes = array(
 		'Features'      => home_url( '/features/' ),
 		'Pricing'       => home_url( '/pricing/' ),
@@ -235,30 +237,28 @@ function insightistic_emit_llms( $full = false ) {
 		'Pages sitemap' => insightistic_discovery_url( 'sitemap-pages.xml' ),
 		'Posts sitemap' => insightistic_discovery_url( 'sitemap-posts.xml' ),
 		'Taxonomy sitemap' => insightistic_discovery_url( 'sitemap-taxonomies.xml' ),
-		'Deal sitemap' => insightistic_discovery_url( 'sitemap-deal.xml' ),
+        'Workspace tour' => home_url( '/#showcase' ),
+        'AI Studio' => home_url( '/#tools' ),
+        'Developer guide' => home_url( '/developers/' ),
+        'Product changes' => home_url( '/changelog/' ),
 		'Full machine-readable overview' => insightistic_discovery_url( 'llms-full.txt' ),
 	);
 	foreach ( $routes as $label => $url ) {
 		echo "- {$label}: {$url}\n";
 	}
 
-	echo "\n## Deal campaign pages\n\n";
-	foreach ( insightistic_discovery_deal_urls() as $entry ) {
-		echo '- ' . $entry['label'] . ': ' . $entry['url'] . "\n";
-	}
-
 	if ( $full ) {
 		echo "\n## Current public pages\n\n";
 		foreach ( insightistic_discovery_public_pages() as $page ) {
 			echo '- ' . get_the_title( $page ) . ': ' . get_permalink( $page ) . "\n";
-			$excerpt = has_excerpt( $page ) ? get_the_excerpt( $page ) : wp_trim_words( $page->post_content, 55 );
+			$excerpt = has_excerpt( $page ) ? get_the_excerpt( $page ) : wp_trim_words( wp_strip_all_tags( strip_shortcodes( $page->post_content ) ), 55 );
 			if ( $excerpt ) {
 				echo '  Summary: ' . wp_strip_all_tags( $excerpt ) . "\n";
 			}
 		}
 
 		echo "\n## Recent editorial content\n\n";
-		foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 50, 'orderby' => 'modified', 'order' => 'DESC' ) ) as $post ) {
+		foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 50, 'orderby' => 'modified', 'order' => 'DESC' ) ) as $post ) {
 			echo '- ' . get_the_title( $post ) . ': ' . get_permalink( $post ) . "\n";
 			echo '  Updated: ' . get_post_modified_time( 'Y-m-d', true, $post ) . "\n";
 		}
@@ -341,6 +341,7 @@ add_filter(
 		$lines = array(
 			'User-agent: *',
 			'Allow: /',
+            'Content-Signal: search=yes, ai-train=no',
 			'Disallow: /wp-admin/',
 			'Allow: /wp-admin/admin-ajax.php',
 			'Disallow: /wp-login.php',
@@ -353,7 +354,6 @@ add_filter(
 			'Sitemap: ' . insightistic_discovery_url( 'sitemap-pages.xml' ),
 			'Sitemap: ' . insightistic_discovery_url( 'sitemap-posts.xml' ),
 			'Sitemap: ' . insightistic_discovery_url( 'sitemap-taxonomies.xml' ),
-			'Sitemap: ' . insightistic_discovery_url( 'sitemap-deal.xml' ),
 		);
 		return implode( "\n", $lines ) . "\n";
 	},

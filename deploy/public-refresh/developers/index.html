@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-US" class="ins-v4" data-theme="paper">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Insightistic Developer Guide | REST API and Hosted MCP</title>
+	<meta name="description" content="Use Insightistic’s public REST endpoints, connect a compatible MCP client with a site-scoped token, and check outbound webhook availability.">
+	<link rel="canonical" href="https://www.insightistic.com/developers/">
+	<link rel="sitemap" type="application/xml" href="https://www.insightistic.com/sitemap.xml">
+	<link rel="icon" href="https://www.insightistic.com/wp-content/themes/insightistic-marketing-v3/assets/images/insightistic-icon.png">
+	<link rel="stylesheet" href="/wp-content/themes/insightistic-marketing-v3/assets/css/v4-foundation.css?ver=1.9.1">
+	<link rel="stylesheet" href="/wp-content/themes/insightistic-marketing-v3/assets/css/v4-developers.css?ver=1.9.1">
+	<script data-cfasync="false" bv-exclude="true" src="/wp-content/themes/insightistic-marketing-v3/assets/js/v4-preferences.js?ver=1.9.1"></script>
+</head>
+<body class="ins-v4-developers">
+	<a class="ins-v4-dev-skip" href="#main">Skip to content</a>
+	<div class="ins-v4-progress" aria-hidden="true"></div>
+	<header>
+		<a class="brand" href="/"><img width="36" height="36" alt="" src="https://www.insightistic.com/wp-content/themes/insightistic-marketing-v3/assets/images/insightistic-icon.png">Insightistic</a>
+		<nav aria-label="Developer guide"><a href="#api">REST API</a><a href="#mcp">Hosted MCP</a><a href="#webhooks">Webhooks</a><a href="/integrations/">Integrations</a></nav>
+		<button type="button" class="ins-v4-prefs-trigger" data-ins-v4-preferences aria-controls="ins-v4-preferences" aria-haspopup="dialog" aria-label="Display preferences" hidden>
+			<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+		</button>
+	</header>
+	<main id="main">
+		<h1>Insightistic developer guide</h1>
+		<p>Check the Insightistic release and plan catalog, or connect a compatible AI client to read SEO evidence for a connected site.</p>
+		<section id="api">
+			<h2>REST API</h2>
+			<p>These public endpoints return JSON and do not require an account. Workspace data requires authenticated access.</p>
+			<ul><li><a href="https://api.insightistic.com/api/version"><code>GET /api/version</code></a> returns the deployed app release and build time.</li><li><a href="https://api.insightistic.com/api/public/plans"><code>GET /api/public/plans</code></a> returns the current plan prices and allowances.</li></ul>
+		</section>
+		<section id="mcp">
+			<h2>Hosted MCP</h2>
+			<p>The hosted server accepts JSON-RPC requests at <code>https://api.insightistic.com/api/mcp</code>. Workspace owners and admins manage site-scoped tokens. Use the endpoint and token in your compatible MCP client to discover the read tools available to the connected site.</p>
+			<a href="https://app.insightistic.com/login">Open your workspace</a>
+		</section>
+		<section id="webhooks">
+			<h2>Outbound webhooks</h2>
+			<p>Workspace-managed outbound delivery and replay are planned. Ask support about the integration you’re building.</p>
+			<a href="mailto:support@insightistic.com">Contact technical support</a>
+		</section>
+	</main>
+	<footer><a href="/">Insightistic home</a> · <a href="/knowledgebase/">Knowledge base</a> · <a href="/privacy-policy/">Privacy policy</a></footer>
+	<dialog class="ins-v4-dialog" id="ins-v4-preferences" aria-labelledby="ins-v4-preferences-title">
+		<div class="ins-v4-dialog__head">
+			<h2 id="ins-v4-preferences-title">Display preferences</h2>
+			<form method="dialog"><button class="ins-v4-dialog__close" aria-label="Close display preferences" autofocus>&times;</button></form>
+		</div>
+		<div class="ins-v4-dialog__body">
+			<fieldset>
+				<legend>Theme</legend>
+				<label><input type="radio" name="ins-v4-theme" value="paper" checked> Paper</label>
+				<label><input type="radio" name="ins-v4-theme" value="ink"> Ink</label>
+			</fieldset>
+			<label><input type="checkbox" name="ins-v4-motion"> Reduce motion</label>
+			<p>Your device’s reduced-motion setting also applies.</p>
+		</div>
+	</dialog>
+</body>
+</html>

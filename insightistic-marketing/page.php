@@ -26,6 +26,21 @@ get_header();
 				<div class="ins-page-featured"><?php the_post_thumbnail( 'insightistic-wide', array( 'class' => 'ins-rounded' ) ); ?></div>
 			<?php endif; ?>
 
+            <?php if ( is_page( 'product-tour' ) ) : ?>
+                <section class="ins-section">
+                    <p class="ins-lead">Start with a website, choose a reporting period and check which sources are connected. Use the workspace tour to see the screens before connecting an account.</p>
+                    <h2>Explore the workflow</h2>
+                    <ol>
+                        <li>Review site traffic and search performance alongside store activity.</li>
+                        <li>Investigate a change in rankings, page speed or orders with the relevant source open.</li>
+                        <li>Use the evidence to prepare a report or review a suggestion from Agent JOLLEY.</li>
+                    </ol>
+                    <a class="ins-btn ins-btn--brand" href="<?php echo esc_url( home_url( '/#showcase' ) ); ?>">Open the workspace tour</a>
+                </section>
+            <?php elseif ( is_page( 'jolly-podcast' ) ) : ?>
+                <p class="ins-lead">Explore how Agent JOLLEY helps interpret search, traffic and store data. Use the guides below to follow the workflow in your own account.</p>
+                <p><a href="<?php echo esc_url( home_url( '/ai-insights/' ) ); ?>">Explore AI insights</a> · <a href="<?php echo esc_url( home_url( '/knowledgebase/' ) ); ?>">Read the knowledgebase</a></p>
+            <?php endif; ?>
 			<div class="ins-prose">
 				<?php
 				the_content();

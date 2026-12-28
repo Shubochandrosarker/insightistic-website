@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_template_part( 'template-parts/global/footer-main' );
 
+get_template_part( 'template-parts/global/preferences' );
+
 wp_footer();
 ?>
 </body>
