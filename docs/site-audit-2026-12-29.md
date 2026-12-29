@@ -64,7 +64,7 @@ The last completed PageSpeed Insights lab run was captured on 29 December at 3:1
 
 Field Core Web Vitals data was unavailable. Lab metrics were mobile FCP 2.0 s, LCP 2.0 s, TBT 120 ms and CLS 0.017. Desktop FCP was 0.5 s, LCP 0.5 s, TBT 120 ms and CLS 0.002. The report highlighted cache lifetimes, image delivery, render-blocking and unused JavaScript, main-thread work and non-composited animations. Best Practices reported browser errors, including sign-in and Microsoft Clarity configuration requests.
 
-A fresh PageSpeed analysis was started in Edge at 5:48 AM. A second run at 6:15 AM generated a new report for mobile and desktop. Both runs remained on the loading screen without scores. The latest run is recorded as incomplete. The 94 score is a pre-fix benchmark and must not be presented as a fresh post-deployment measurement.
+A fresh PageSpeed analysis was started in Edge at 5:48 AM. A second run at 6:15 AM generated a new report for mobile and desktop. Both runs remained on the loading screen without scores. The latest run is recorded as incomplete. The 94 score is a pre-fix benchmark and must not be presented as a fresh post-deployment measurement. On the final 29 December pass, direct Google PageSpeed Insights API requests returned HTTP 429 for both mobile and desktop, so that attempt produced no additional scores.
 
 - [Last completed mobile report](https://pagespeed.web.dev/analysis/https-www-insightistic-com/d0muq24p8b78k3mkkdigd4?form_factor=mobile)
 - [Last completed desktop report](https://pagespeed.web.dev/analysis/https-www-insightistic-com/d0muq24p8b78k3mkkdigd4?form_factor=desktop)
