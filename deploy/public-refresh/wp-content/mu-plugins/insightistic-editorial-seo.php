@@ -132,20 +132,24 @@ function insightistic_editorial_metadata() {
 	}
 	$slug = is_front_page() ? 'home' : ( is_home() && ! is_paged() ? 'blog' : ( get_queried_object()->post_name ?? '' ) );
 	$metadata = array(
-		'home' => array( 'WordPress & WooCommerce Analytics | Insightistic', 'Track WordPress search visibility, site health, and WooCommerce performance. Agent JOLLEY shows what changed, the evidence, and what to check next.' ),
-		'pricing' => array( 'Insightistic Pricing | Compare WordPress Analytics Plans', 'Compare Insightistic’s Free Connected plan and paid subscriptions by site count, Insight Credits, reporting and team access. Find the plan for your workspace.' ),
+		'home' => array( 'AI Business Intelligence for Teams | Insightistic', 'Connect website, search, analytics and store signals in one workspace. Agent JOLLEY explains what changed, shows the evidence and helps teams choose a next step.' ),
+		'pricing' => array( 'Insightistic Pricing | Plans for Growing Teams', 'Compare Insightistic plans by connected sites, reporting, AI usage and team workflows. Review current subscription and lifetime-offer terms before you choose.' ),
 		'ltd' => array( 'Insightistic Lifetime Deal on AppSumo | Compare Tiers', 'Compare all five Insightistic AppSumo lifetime tiers by website projects, Insight Credits, reporting and team limits. Check current availability on AppSumo.' ),
-		'agency' => array( 'Agency Analytics & Client Reporting | Insightistic', 'Manage WooCommerce and WordPress client sites from one Insightistic workspace. Review store and search data, check site health and compare branded reporting plans.' ),
+		'agency' => array( 'Client Analytics and White-Label Reports for Agencies | Insightistic', 'Review search, website health and business performance across client workspaces. Agency Pro adds branded client dashboards, custom domains and reports.' ),
 		'insightistic-ai-business-intelligence' => array( 'Insightistic on AppSumo | AI Business Analytics', 'Explore how Insightistic connects WooCommerce analytics, SEO, site audits and Agent JOLLEY. Compare the five lifetime tiers and check today’s offer on AppSumo.' ),
 		'insightistic-appsumo-lifetime-deal' => array( 'Insightistic Launches on AppSumo | Lifetime Deal', 'Read why Insightistic launched on AppSumo, what the software connects and how to compare the current lifetime tiers for WooCommerce stores and agency teams.' ),
 		'giveaway' => array( 'Insightistic Giveaway | Entry & Official Rules', 'Find the official KingSumo entry and rules for the Insightistic giveaway. Check the entry deadline, eligibility requirements and prize details before entering.' ),
-		'features' => array( 'WordPress & WooCommerce Analytics Features | Insightistic', 'Explore Insightistic features for WooCommerce sales, traffic, search visibility, audits, uptime, AI insights and client reports. See the workflows and plans.' ),
+		'features' => array( 'Insightistic Features | One View of Your Business', 'Explore business analytics, search visibility, website health, AI explanations, connected tools, client reports and agency workflows.' ),
+		'integrations' => array( 'Business Integrations | Connect Tools to Insightistic', 'Connect supported analytics, CRM, messaging and file tools to an Insightistic workspace. Review each connector’s permissions and available actions.' ),
+		'ai-insights' => array( 'AI Business Insights with Agent JOLLEY | Insightistic', 'Ask Agent JOLLEY to explain changes in connected business data, show the evidence behind an insight and suggest a next step for your team to review.' ),
+		'about' => array( 'About Insightistic | AI Business Intelligence for Teams', 'Learn why Insightistic brings website, search, store and business data together so teams can investigate changes and decide what to do next.' ),
+		'contact' => array( 'Contact Insightistic | Talk to Our Team', 'Contact Insightistic about the product, your account, an integration or an agency workflow. The team usually replies within one business day.' ),
 		'woocommerce-analytics' => array( 'WooCommerce Revenue & Order Analytics | Insightistic', 'Track WooCommerce net sales, orders, average order value, returns, products and returning customers. See an example scorecard and compare Insightistic plans.' ),
 		'seo-analytics' => array( 'Search Console Analytics for WordPress | Insightistic', 'Review Google Search Console clicks, impressions and landing pages alongside store outcomes. Follow a practical WooCommerce search analysis workflow.' ),
 		'traffic-analytics' => array( 'WordPress Traffic Analytics & GA4 | Insightistic', 'Compare traffic channels, landing pages and visitor engagement for WordPress. See how to read GA4 measurements alongside WooCommerce order and revenue data.' ),
-		'ai-insights' => array( 'AI Analytics for WordPress with Agent JOLLEY | Insightistic', 'Ask Agent JOLLEY to explain changes in your connected WordPress and WooCommerce data. See a practical example and learn how to check the evidence behind it.' ),
-		'integrations' => array( 'WordPress, WooCommerce & GA4 Integrations | Insightistic', 'Find the sources Insightistic can connect, what each connection syncs and the setup steps for WordPress, WooCommerce, GA4 and Google Search Console.' ),
-		'reports' => array( 'White-Label Analytics Reports for Agencies | Insightistic', 'See a client-ready WooCommerce report and compare Insightistic’s scheduled delivery, PDF and HTML options, and report branding across eligible plans.' ),
+		'seo-analytics' => array( 'Search Visibility and SEO Analytics | Insightistic', 'Review search clicks, impressions and landing pages alongside website health and connected business outcomes. See which sources each workspace can connect.' ),
+		'traffic-analytics' => array( 'Traffic and Engagement Analytics | Insightistic', 'Connect visitor and engagement signals with search and business outcomes so teams can see which channels deserve attention.' ),
+		'reports' => array( 'Client-Ready Business Reports for Agencies | Insightistic', 'Create and share recurring business reports with clear source context. Eligible Agency Pro workspaces can add their own brand and custom domain.' ),
 		'performance-monitoring' => array( 'WordPress Core Web Vitals Monitoring | Insightistic', 'Review PageSpeed, Core Web Vitals and uptime for WordPress and WooCommerce. Use the performance checklist to diagnose slow product pages, cart and checkout.' ),
 		'woocommerce-analytics-dashboard' => array( 'WooCommerce Analytics Dashboard | 7 Monday Metrics', 'Use a seven-metric WooCommerce dashboard to review sales, orders, basket size, returns, products, repeat orders and checkout. Copy the illustrative scorecard.' ),
 		'ga4-vs-woocommerce-analytics' => array( 'WooCommerce vs GA4 and Stripe | Reconcile Revenue', 'Compare WooCommerce sales, GA4 purchases and Stripe payouts with a five-order example. Diagnose missing purchases and match refunds, fees and settlement dates.' ),
@@ -219,3 +223,4 @@ function insightistic_editorial_feature_cta( $html ) {
 		1
 	) ?? $html;
 }
+

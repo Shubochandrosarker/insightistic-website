@@ -1,0 +1,334 @@
+[
+  {
+    "path": "/giveaway/",
+    "status": 200
+  },
+  {
+    "path": "/developers/",
+    "status": 200
+  },
+  {
+    "path": "/agency/",
+    "status": 200
+  },
+  {
+    "path": "/about/",
+    "status": 200
+  },
+  {
+    "path": "/acceptable-use/",
+    "status": 200
+  },
+  {
+    "path": "/accessibility/",
+    "status": 200
+  },
+  {
+    "path": "/ai-insights/",
+    "status": 200
+  },
+  {
+    "path": "/blackfriday/",
+    "status": 200
+  },
+  {
+    "path": "/blog/",
+    "status": 200
+  },
+  {
+    "path": "/changelog/",
+    "status": 200
+  },
+  {
+    "path": "/contact/",
+    "status": 200
+  },
+  {
+    "path": "/cookies/",
+    "status": 200
+  },
+  {
+    "path": "/data-processing/",
+    "status": 200
+  },
+  {
+    "path": "/ecosystem/",
+    "status": 200
+  },
+  {
+    "path": "/jolly-podcast/",
+    "status": 200
+  },
+  {
+    "path": "/features/",
+    "status": 200
+  },
+  {
+    "path": "/insightistic-ai-business-intelligence/",
+    "status": 200
+  },
+  {
+    "path": "/integrations/",
+    "status": 200
+  },
+  {
+    "path": "/knowledgebase/",
+    "status": 200
+  },
+  {
+    "path": "/legal-notices/",
+    "status": 200
+  },
+  {
+    "path": "/ltd/",
+    "status": 200
+  },
+  {
+    "path": "/performance-monitoring/",
+    "status": 200
+  },
+  {
+    "path": "/pricing/",
+    "status": 200
+  },
+  {
+    "path": "/privacy-policy/",
+    "status": 200
+  },
+  {
+    "path": "/product-tour/",
+    "status": 200
+  },
+  {
+    "path": "/refunds/",
+    "status": 200
+  },
+  {
+    "path": "/reports/",
+    "status": 200
+  },
+  {
+    "path": "/security/",
+    "status": 200
+  },
+  {
+    "path": "/seo-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/sitemap/",
+    "status": 200
+  },
+  {
+    "path": "/subprocessors/",
+    "status": 200
+  },
+  {
+    "path": "/terms/",
+    "status": 200
+  },
+  {
+    "path": "/traffic-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/why-insightistic/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/insightistic-v4-agent-jolley-inbox/",
+    "status": 200
+  },
+  {
+    "path": "/ai-overview-tracking/",
+    "status": 200
+  },
+  {
+    "path": "/website-traffic-vs-sales/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-coupon-review/",
+    "status": 200
+  },
+  {
+    "path": "/ecommerce-kpis-track-and-grow-with-insightistic/",
+    "status": 200
+  },
+  {
+    "path": "/white-label-seo-reporting-for-agencies-insightistic/",
+    "status": 200
+  },
+  {
+    "path": "/ai-powered-wordpress-analytics-a-smarter-way-to-grow/",
+    "status": 200
+  },
+  {
+    "path": "/insightistic-4-4-2-ga4-that-survives-change-and-the-tests-to-prove-it/",
+    "status": 200
+  },
+  {
+    "path": "/core-web-vitals-woocommerce/",
+    "status": 200
+  },
+  {
+    "path": "/ga4-vs-woocommerce-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/agency-analytics-reporting-workflow/",
+    "status": 200
+  },
+  {
+    "path": "/agency-woocommerce-reporting/",
+    "status": 200
+  },
+  {
+    "path": "/ai-business-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/best-woocommerce-analytics-plugin/",
+    "status": 200
+  },
+  {
+    "path": "/customer-lifetime-value-woocommerce/",
+    "status": 200
+  },
+  {
+    "path": "/ecommerce-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/metorik-alternative/",
+    "status": 200
+  },
+  {
+    "path": "/monsterinsights-alternative/",
+    "status": 200
+  },
+  {
+    "path": "/white-label-analytics-dashboard/",
+    "status": 200
+  },
+  {
+    "path": "/white-label-woocommerce-reports/",
+    "status": 200
+  },
+  {
+    "path": "/white-label-wordpress-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics-dashboard/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics-free/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics-plugin/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics-pricing/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics-guide/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-profit-reports/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-reporting-plugin/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-reports-for-clients/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-reports/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-sales-reports/",
+    "status": 200
+  },
+  {
+    "path": "/insightistic-appsumo-lifetime-deal/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-customer-retention-dashboard/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-data-privacy-analytics/",
+    "status": 200
+  },
+  {
+    "path": "/ai-analytics-governance-wordpress/",
+    "status": 200
+  },
+  {
+    "path": "/google-search-console-woocommerce-seo-reporting/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-refund-rate-analysis/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-conversion-funnel-analysis/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics-kpis/",
+    "status": 200
+  },
+  {
+    "path": "/do-i-need-a-wordpress-analytics-plugin/",
+    "status": 200
+  },
+  {
+    "path": "/woocommerce-analytics-uk-stores/",
+    "status": 200
+  },
+  {
+    "path": "/when-ai-outpaces-proof-openais-372-result-earthquake/",
+    "status": 200
+  },
+  {
+    "path": "/category/ai-insights/",
+    "status": 200
+  },
+  {
+    "path": "/category/analytics/",
+    "status": 200
+  },
+  {
+    "path": "/category/product-updates/",
+    "status": 200
+  },
+  {
+    "path": "/category/seo/",
+    "status": 200
+  },
+  {
+    "path": "/category/woocommerce/",
+    "status": 200
+  },
+  {
+    "path": "/cart",
+    "status": 404
+  }
+]

@@ -326,7 +326,7 @@ class Wpistic_Formistic_Newsletter {
 		ob_start();
 		?>
 		<form class="wpistic-formistic-newsletter" data-source="<?php echo esc_attr( $atts['source'] ); ?>">
-			<input type="email" name="email" required placeholder="<?php echo esc_attr( $atts['placeholder'] ); ?>">
+			<input type="email" name="email" required aria-label="<?php echo esc_attr__( 'Email address for product updates', 'formistic' ); ?>" placeholder="<?php echo esc_attr( $atts['placeholder'] ); ?>">
 			<button type="submit"><?php echo esc_html( $atts['button'] ); ?></button>
 			<span class="wpistic-formistic-newsletter-status" role="status" aria-live="polite"></span>
 		</form>
@@ -539,3 +539,4 @@ class Wpistic_Formistic_Newsletter {
 		exit;
 	}
 }
+

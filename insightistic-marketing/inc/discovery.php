@@ -192,7 +192,7 @@ function insightistic_emit_taxonomies_sitemap() {
 }
 
 function insightistic_discovery_site_summary() {
-	return 'Insightistic is an AI business intelligence platform for WordPress and WooCommerce businesses. It brings commerce analytics, traffic, SEO, performance, reports, agency workflows and explainable AI insights into one workspace. Insightistic is a product of WordPressistic LLC.';
+	return 'Insightistic is an AI business manager that connects website, search, analytics, store and business signals in one workspace. Agent JOLLEY explains what changed, shows the evidence and suggests a next step for a person to review. Insightistic is a product of WordPressistic LLC.';
 }
 
 function insightistic_emit_llms( $full = false ) {
@@ -341,7 +341,7 @@ add_filter(
 		$lines = array(
 			'User-agent: *',
 			'Allow: /',
-            'Content-Signal: search=yes, ai-train=no',
+			'Content-Signal: search=yes, ai-train=yes, ai-input=yes',
 			'Disallow: /wp-admin/',
 			'Allow: /wp-admin/admin-ajax.php',
 			'Disallow: /wp-login.php',
@@ -360,3 +360,4 @@ add_filter(
 	10,
 	2
 );
+

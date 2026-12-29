@@ -376,7 +376,7 @@ p { margin: 0 0 1rem; }
 .ins-consent { color: var(--fg-muted); font-size: 0.82rem; margin-top: 0.75rem; }
 
 /* ---- Contact / aside grids -------------------------------------------- */
-.ins-contact__grid, .ins-contact__form { display: grid; gap: 1.25rem; }
+.ins-contact__grid, .ins-contact__form, .ins-contact__aside { display: grid; gap: 1.25rem; }
 .ins-panel-card h3 { margin-top: 0; }
 
 /* ---- Page header / hero (sub-pages) ----------------------------------- */
@@ -1223,3 +1223,4 @@ body { background: #F7FAFC; color: #111B2C; }
 .ins-credit-pack { min-width: 130px; padding: 14px 18px; border-radius: 14px; background: #0f1230; color: #fff; text-align: center; }
 .ins-credit-pack strong { display: block; font-size: 1.25rem; font-weight: 800; }
 .ins-credit-pack span { font-size: .85rem; color: #f5c451; font-weight: 700; }
+

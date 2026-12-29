@@ -17,7 +17,7 @@ const layouts = [
 ];
 const routes: Array<[string, number]> = [
   ["/", 200], ["/features/", 200], ["/integrations/", 200], ["/agency/", 200], ["/pricing/", 200],
-  ["/ltd/", 200], ["/contact/", 200], ["/knowledgebase/", 200], ["/blog/", 200],
+  ["/ltd/", 200], ["/about/", 200], ["/contact/", 200], ["/knowledgebase/", 200], ["/blog/", 200],
   ["/editorial-fixture/", 200], ["/tag/reconciliation/", 200], ["/?s=editorial", 200],
   ["/privacy-policy/", 200], ["/editorial-general/", 200], ["/not-a-real-page-qa/", 404],
   ["/developers/", 200], ["/giveaway/", 200], ["/blackfriday/", 200],
@@ -39,7 +39,7 @@ for (const viewport of layouts) {
           await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
           await expect(page.locator("body")).toHaveCSS("background-color", theme === "paper" ? "rgb(241, 238, 230)" : "rgb(10, 18, 36)");
           await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-          await expect(page.getByRole("button", { name: "Display preferences" })).toBeVisible();
+          await expect(page.getByRole("button", { name: /Display preferences|Toggle dark or light theme/ })).toBeVisible();
           await expect(page.locator("dialog[open]")).toHaveCount(0);
           if (route === "/agency/") {
             await expect(page.locator("main.ins-agency")).toBeVisible();
@@ -54,6 +54,8 @@ for (const viewport of layouts) {
             await expect(paidAmount).toHaveText(yearly!);
           }
           if (route === "/contact/") {
+            await expect(page.locator("main.ins-contact .wpistic-formistic-form")).toHaveCount(1);
+            await expect(page.locator("main.ins-contact")).not.toContainText("body.insx-theme");
             const directions = page.locator(".ins-contact .ins-panel-card p").first();
             await expect(directions).toHaveCSS("color", theme === "paper" ? "rgb(92, 102, 90)" : "rgb(166, 186, 215)");
             const form = page.locator(".wpistic-formistic-form").first();
@@ -62,6 +64,11 @@ for (const viewport of layouts) {
             await expect(form).toHaveAttribute("action", base + "/wp-admin/admin-post.php");
             await expect(form.locator('input[type="email"]')).toBeVisible();
             await expect(form.locator('button[type="submit"]')).toBeVisible();
+          }
+          if (route === "/about/") {
+            await expect(page.locator("main.ins-about")).toContainText("A clearer view of the whole business");
+            await expect(page.locator("main.ins-about")).not.toContainText(/body\.insx-theme|@media\s*\(/i);
+            await expect(page.locator("main.ins-about h1")).toHaveCount(1);
           }
           if (route === "/blackfriday/") {
             await expect(page.locator("#measurement-preferences")).toContainText("Optional tracking");
@@ -119,3 +126,40 @@ for (const viewport of layouts) {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.insightistic.com/developers/");
   });
 }
+
+test("homepage and core product pages publish one complete SEO graph", async ({ page, request }) => {
+  test.skip(!base, "Use an isolated WordPress fixture with the candidate SEO layer.");
+  const pagesToCheck: Array<[string, string]> = [
+    ["/", "AI Business Intelligence for Teams"],
+    ["/about/", "About Insightistic"],
+    ["/contact/", "Contact Insightistic"],
+    ["/features/", "Insightistic Features"],
+    ["/agency/", "Client Analytics"],
+    ["/integrations/", "Business Integrations"],
+  ];
+
+  for (const [route, expectedTitle] of pagesToCheck) {
+    await page.goto(new URL(route, base!).toString());
+    await expect(page).toHaveTitle(new RegExp(expectedTitle, "i"));
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:description"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="twitter:description"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /business analytics/i);
+    const imageUrl = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(imageUrl).toContain("insightistic-share-v4-2026-12-28.png");
+    expect((await request.get(imageUrl!)).status()).toBe(200);
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonLd.join("\n")).toContain("Organization");
+    expect(jsonLd.join("\n")).toContain("WebPage");
+  }
+
+  const robots = await request.get(new URL("/robots.txt", base).toString());
+  expect(robots.status()).toBe(200);
+  const policy = await robots.text();
+    expect(policy.match(/^Content-Signal:/gim) || []).toHaveLength(1);
+  expect(policy).toContain("Content-Signal: search=yes, ai-train=yes, ai-input=yes");
+  expect(policy).toContain("Sitemap: https://www.insightistic.com/sitemap.xml");
+});
+

@@ -25,24 +25,24 @@ function insightistic_seo_plugin_active() {
 
 function insightistic_seo_page_defaults() {
 	return array(
-		''                       => array( 'Insightistic | AI business intelligence for WordPress & WooCommerce', 'Track WordPress search visibility, site health and WooCommerce performance. Agent JOLLEY shows what changed, the evidence, and what to check next.' ),
+		''                       => array( 'AI Business Intelligence for Teams | Insightistic', 'Connect website, search, analytics and store signals in one workspace. Agent JOLLEY explains what changed, shows the evidence and helps teams choose a next step.' ),
 		'ltd'                    => array( 'Insightistic Lifetime Deal | Compare AppSumo Tiers', 'Compare Insightistic lifetime tiers for search visibility, site audits, reports and Agent JOLLEY. Review the site limits and monthly allowances before buying.' ),
-		'agency'                 => array( 'WordPress Agency Analytics and Client Reports | Insightistic', 'Review WordPress and WooCommerce performance across client sites, share branded reports on eligible plans, and keep evidence with each recommendation.' ),
+		'agency'                 => array( 'Client Analytics and White-Label Reports for Agencies | Insightistic', 'Review search, website health and business performance across client workspaces. Agency Pro adds branded client dashboards, custom domains and reports.' ),
 		'product-tour'           => array( 'Insightistic Product Tour | Explore the Sample Workspace', 'See sample search, site health, WooCommerce and Agent JOLLEY workflows in the public product tour before connecting a site.' ),
-		'why-insightistic'        => array( 'Why Insightistic | Search, Site Health and Store Analytics', 'Understand how Insightistic brings search, site health and store data into one workspace and helps you follow changes back to their sources.' ),
+		'why-insightistic'        => array( 'Why Insightistic | A Clearer View of Your Business', 'Understand how Insightistic connects business signals, keeps recommendations tied to evidence and helps teams decide what deserves attention.' ),
 		'changelog'              => array( 'Insightistic Changelog | Product Updates', 'Review dated Insightistic releases and updates to the WordPress connector, analytics workspace, reporting and Agent JOLLEY.' ),
-		'features'               => array( 'Insightistic features | WordPress & WooCommerce analytics', 'Explore revenue analytics, WooCommerce intelligence, AI business insights, reports, site health monitoring and agency workflows.' ),
-		'pricing'                => array( 'Insightistic pricing | WordPress & WooCommerce business intelligence', 'Compare Free Connected, paid subscriptions, monthly resources and Insight Credit packs for WordPress and WooCommerce teams.' ),
+		'features'               => array( 'Insightistic Features | One View of Your Business', 'Explore business analytics, search visibility, website health, AI explanations, connected tools, client reports and agency workflows.' ),
+		'pricing'                => array( 'Insightistic Pricing | Plans for Growing Teams', 'Compare Insightistic plans by connected sites, reporting, AI usage and team workflows. Review current subscription and lifetime-offer terms before you choose.' ),
 		'woocommerce-analytics'  => array( 'WooCommerce analytics that explains the numbers | Insightistic', 'Track revenue, orders, AOV, refunds, products and customers in a focused WooCommerce analytics workspace.' ),
 		'traffic-analytics'      => array( 'Traffic analytics for WordPress & WooCommerce | Insightistic', 'Connect traffic and engagement signals with store outcomes so WordPress teams can see which channels deserve attention.' ),
 		'seo-analytics'          => array( 'SEO analytics for WordPress & WooCommerce | Insightistic', 'Bring search visibility, landing-page and commerce context together for clearer SEO reporting and decisions.' ),
 		'performance-monitoring' => array( 'WordPress performance monitoring | Insightistic', 'Monitor performance signals across WordPress and WooCommerce and give your team a repeatable way to investigate changes.' ),
-		'ai-insights'            => array( 'Explainable AI business insights | Insightistic', 'See how Agent JOLLEY explains WordPress and WooCommerce changes with evidence from connected sources and gives you a next step to review.' ),
-		'reports'                => array( 'Branded analytics reports for agencies | Insightistic', 'Create scheduled, client-ready analytics reports with your brand, the right metrics and practical recommendations.' ),
-		'integrations'           => array( 'WordPress & WooCommerce integrations | Insightistic', 'Connect WordPress, WooCommerce, Google Analytics 4 and Search Console. Learn which data sources power Insightistic reports and insights.' ),
+		'ai-insights'            => array( 'AI Business Insights with Agent JOLLEY | Insightistic', 'Ask Agent JOLLEY to explain changes in connected business data, show the evidence behind an insight and suggest a next step for your team to review.' ),
+		'reports'                => array( 'Client-Ready Business Reports for Agencies | Insightistic', 'Create and share recurring business reports with clear source context. Eligible Agency Pro workspaces can add their own brand and custom domain.' ),
+		'integrations'           => array( 'Business Integrations | Connect Your Tools to Insightistic', 'Connect supported analytics, CRM, messaging and file tools to an Insightistic workspace. Review each connector’s permissions and available actions.' ),
 		'knowledgebase'          => array( 'Insightistic Knowledgebase | WordPress analytics guides', 'Practical guides for WooCommerce analytics, traffic, SEO, performance, AI insights, reporting and privacy-safe connections.' ),
-		'about'                  => array( 'About Insightistic | Built by WordPressistic', 'Learn how Insightistic helps WordPress and WooCommerce operators replace scattered reporting with a clearer operating view.' ),
-		'contact'                => array( 'Contact Insightistic | Product and support questions', 'Contact the Insightistic team about analytics, agency workflows, integrations, security and product access.' ),
+		'about'                  => array( 'About Insightistic | AI Business Intelligence for Teams', 'Learn why Insightistic brings website, search, store and business data together so teams can investigate changes and decide what to do next.' ),
+		'contact'                => array( 'Contact Insightistic | Talk to Our Team', 'Contact Insightistic about the product, your account, an integration or an agency workflow. The team usually replies within one business day.' ),
 		'ecosystem'              => array( 'WordPressistic ecosystem | Insightistic', 'See how Insightistic fits into the WordPressistic ecosystem of WordPress-first business automation products.' ),
 		'sitemap'                => array( 'Insightistic sitemap | Product, guides and legal pages', 'Browse the canonical Insightistic product, learning, company, ecosystem and legal pages.' ),
 		'security'               => array( 'Insightistic Security & Trust Center', 'Read Insightistic’s public security, privacy and data-boundary overview for WordPress and WooCommerce connections.' ),
@@ -147,10 +147,16 @@ function insightistic_output_seo_meta() {
 	$title = insightistic_seo_title();
 	$desc  = insightistic_seo_description();
 	$url   = insightistic_seo_canonical_url();
-	$image = insightistic_asset_url( 'assets/images/insightistic-icon.png' );
-	if ( is_singular() && has_post_thumbnail() ) {
-		$src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
+	$image = insightistic_asset_url( 'assets/images/insightistic-share-v4-2026-12-28.png' );
+	$image_alt = __( 'Insightistic business analytics with search, website health, store signals and Agent JOLLEY', 'insightistic-marketing' );
+	if ( is_singular( 'post' ) && has_post_thumbnail() ) {
+		$image_id = get_post_thumbnail_id();
+		$src = wp_get_attachment_image_src( $image_id, 'large' );
 		$image = $src ? $src[0] : $image;
+		$attachment_alt = trim( (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true ) );
+		if ( '' !== $attachment_alt ) {
+			$image_alt = $attachment_alt;
+		}
 	}
 
 	printf( "<link rel=\"canonical\" href=\"%s\">\n", esc_url( $url ) );
@@ -159,15 +165,18 @@ function insightistic_output_seo_meta() {
 	echo '<meta property="og:site_name" content="Insightistic">' . "\n";
 	printf( "<meta property=\"og:title\" content=\"%s\">\n", esc_attr( $title ) );
 	printf( "<meta property=\"og:description\" content=\"%s\">\n", esc_attr( $desc ) );
+	printf( "<meta property=\"og:locale\" content=\"%s\">\n", esc_attr( str_replace( '-', '_', get_locale() ) ) );
 	printf( "<meta property=\"og:url\" content=\"%s\">\n", esc_url( $url ) );
 	if ( $image ) {
 		printf( "<meta property=\"og:image\" content=\"%s\">\n", esc_url( $image ) );
+		printf( "<meta property=\"og:image:alt\" content=\"%s\">\n", esc_attr( $image_alt ) );
 	}
 	printf( "<meta name=\"twitter:card\" content=\"%s\">\n", $image ? 'summary_large_image' : 'summary' );
 	printf( "<meta name=\"twitter:title\" content=\"%s\">\n", esc_attr( $title ) );
 	printf( "<meta name=\"twitter:description\" content=\"%s\">\n", esc_attr( $desc ) );
 	if ( $image ) {
 		printf( "<meta name=\"twitter:image\" content=\"%s\">\n", esc_url( $image ) );
+		printf( "<meta name=\"twitter:image:alt\" content=\"%s\">\n", esc_attr( $image_alt ) );
 	}
 }
 add_action( 'wp_head', 'insightistic_output_seo_meta', 1 );
@@ -282,3 +291,4 @@ function insightistic_resource_hints( $urls, $relation_type ) {
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 'insightistic_resource_hints', 10, 2 );
+
