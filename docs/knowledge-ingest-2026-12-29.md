@@ -67,3 +67,6 @@ format: sectioned JSON, source-linked JSONL chunks, and Markdown pages
 max_pages: 120
 output_dir: .firecrawl/www.insightistic.com/
 crawl_id: 01a2bf27-9fef-752f-bace-96128bb2ddb8
+## Google Search Console index status
+
+Google Search Console showed the sitemap index successful and last read on 29 December with 82 discovered pages. The home, About, Contact and Developer Guide URLs are indexed. Their priority recrawl requests were accepted into Google's queue, so updated search snippets remain pending a later Google crawl.
