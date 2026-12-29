@@ -4,10 +4,11 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import textwrap
 
-if len(sys.argv) != 3:
-    raise SystemExit('usage: ingest-firecrawl-crawl.py <website-kb-root> <crawl-id>')
+if len(sys.argv) not in (3, 4):
+    raise SystemExit('usage: ingest-firecrawl-crawl.py <website-kb-root> <crawl-id> [requested-page-limit]')
 root = pathlib.Path(sys.argv[1])
 crawl_id = sys.argv[2]
+requested_limit = int(sys.argv[3]) if len(sys.argv) == 4 else None
 length_line = sys.stdin.buffer.readline()
 if not length_line:
     raise SystemExit('missing payload length')
@@ -102,6 +103,8 @@ for i, page in enumerate(pages, start=1):
         'ogDescription': meta.get('og:description') or meta.get('ogDescription'),
         'ogImage': meta.get('og:image') or meta.get('ogImage'),
         'robots': meta.get('robots'),
+        'cacheState': meta.get('cacheState'),
+        'cachedAt': meta.get('cachedAt'),
     }
     sources.append(info)
     category = classify(url)
@@ -130,10 +133,13 @@ manifest = {
     'source': 'https://www.insightistic.com/', 'crawlId': crawl_id,
     'extractedAt': extracted_at, 'pages': len(pages), 'statusCounts': dict(statuses),
     'chunkCount': len(all_chunks), 'sourceRecordCount': len(sources),
+    'requestedLimit': requested_limit,
+    'cacheStateCounts': dict(Counter(str((p.get('metadata') or {}).get('cacheState') or 'unknown') for p in pages)),
+    'cacheTimeRange': [min((p.get('metadata') or {}).get('cachedAt') for p in pages if (p.get('metadata') or {}).get('cachedAt')), max((p.get('metadata') or {}).get('cachedAt') for p in pages if (p.get('metadata') or {}).get('cachedAt'))] if any((p.get('metadata') or {}).get('cachedAt') for p in pages) else [],
     'output': {'pages': f'runs/{run_name}/pages/', 'sources': 'sources.json', 'chunks': 'chunks.jsonl', 'ingest': f'runs/{run_name}/ecosystem-ingest.json'},
 }
 (run / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-index = f'''# Insightistic public website knowledge base\n\nLatest crawl collected {len(pages)} public pages from the sitemap and linked pages on {extracted_at}. Crawl ID `{crawl_id}`. The collection is for product reference and internal ecosystem retrieval. It does not establish Google index status or exhaustive coverage of private app routes.\n\n## Coverage\n\n- HTTP status counts: {', '.join(f'{k}: {v}' for k, v in sorted(statuses.items()))}\n- RAG-ready chunks: {len(all_chunks)}\n- Source records: {len(sources)}\n- Full content: `runs/{run_name}/pages/`\n- Ecosystem ingest package: `runs/{run_name}/ecosystem-ingest.json`\n\n## Output structure\n\n- `sources.json` has per-page canonical, title, summary, status, headings, image and link references.\n- `chunks.jsonl` has source-linked passages for retrieval.\n- `knowledge-base.json` has the complete sectioned ingest shape for the WPistic ecosystem AI knowledge memory.\n- `runs/{run_name}/manifest.json` records this crawl and processing run.\n\n## Sources\n\n''' + '\n'.join(lines) + f'''\n\n## Rerun inputs\n\n- workflow: `firecrawl-knowledge-base` and `firecrawl-knowledge-ingest`\n- source: `https://www.insightistic.com/`\n- goal: reference and RAG preparation\n- depth: thorough, sitemap included, 100-page limit\n- output_dir: `.firecrawl/www.insightistic.com/`\n'''
+index = f'''# Insightistic public website knowledge base\n\nLatest crawl collected {len(pages)} public pages from the sitemap and linked pages on {extracted_at}. Crawl ID `{crawl_id}`. The collection is for product reference and internal ecosystem retrieval. It does not establish Google index status or exhaustive coverage of private app routes.\n\n## Coverage\n\n- HTTP status counts: {', '.join(f'{k}: {v}' for k, v in sorted(statuses.items()))}\n- RAG-ready chunks: {len(all_chunks)}\n- Source records: {len(sources)}\n- Full content: `runs/{run_name}/pages/`\n- Ecosystem ingest package: `runs/{run_name}/ecosystem-ingest.json`\n\n## Output structure\n\n- `sources.json` has per-page canonical, title, summary, status, headings, image and link references.\n- `chunks.jsonl` has source-linked passages for retrieval.\n- `knowledge-base.json` has the complete sectioned ingest shape for the WPistic ecosystem AI knowledge memory.\n- `runs/{run_name}/manifest.json` records this crawl and processing run.\n\n## Sources\n\n''' + '\n'.join(lines) + f'''\n\n## Rerun inputs\n\n- workflow: `firecrawl-knowledge-base` and `firecrawl-knowledge-ingest`\n- source: `https://www.insightistic.com/`\n- goal: reference and RAG preparation\n- depth: thorough, sitemap included; requested maximum {requested_limit or 'not recorded'} pages; {len(pages)} pages collected\n- output_dir: `.firecrawl/www.insightistic.com/`\n'''
 (root / 'index.md').write_text(index, encoding='utf-8')
 (run / 'index.md').write_text(index, encoding='utf-8')
 print(json.dumps({'pages':len(pages),'statuses':dict(statuses),'chunks':len(all_chunks),'run':str(run),'bytes':len(raw)}))
