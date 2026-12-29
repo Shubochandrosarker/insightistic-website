@@ -46,7 +46,7 @@ Search Console property sc-domain:insightistic.com includes subdomains. Its late
 
 Search Console shows three pages competing for “woocommerce analytics” and seven for “woocommerce analytics report”. Map page-query intent, links and traffic before consolidating or redirecting any URLs. The paid Ahrefs project lookup was blocked by the connected account plan. Free Domain Rating readings were 3.2 for Insightistic, 3.2 for WPistic and 11.0 for WordPressistic. Domain Rating is not a traffic measure.
 
-The Firecrawl package contains a 100-page public-site crawl, 100 source records, 298 source-linked chunks and six content groups. It excludes authenticated app pages and customer information. Its crawl was made on 28 December, so it is a reference snapshot and does not include the 29 December live repairs. The handoff records this freshness boundary and the local ingest output.
+The refreshed Firecrawl package contains 103 public same-site pages, 103 source records, 310 source-linked chunks and seven content groups. All page responses were HTTP 200. The 29 December crawl returned Firecrawl cache hits for all 103 pages, with source cache timestamps from 18:31:58Z to 21:38:42Z on 28 December, corresponding to 29 December in Asia/Dhaka. About and Contact text reflects the reported repairs. Cache hits do not prove an origin fetch during this crawl. The independent production route suite verifies the live pages. The package excludes authenticated app pages and customer information. See the refreshed local ingest output.
 
 Cross-brand due work from the supplied search screenshots includes aligning the Insightistic product descriptions on WPistic and WordPressistic pages with the current business-intelligence positioning, correcting the WordPressistic publisher reference in structured data, and reviewing social-card metadata. Those are separate public properties and are not changed by this Insightistic website deployment.
 
@@ -64,17 +64,19 @@ The last completed PageSpeed Insights lab run was captured on 29 December at 3:1
 
 Field Core Web Vitals data was unavailable. Lab metrics were mobile FCP 2.0 s, LCP 2.0 s, TBT 120 ms and CLS 0.017. Desktop FCP was 0.5 s, LCP 0.5 s, TBT 120 ms and CLS 0.002. The report highlighted cache lifetimes, image delivery, render-blocking and unused JavaScript, main-thread work and non-composited animations. Best Practices reported browser errors, including sign-in and Microsoft Clarity configuration requests.
 
-A fresh PageSpeed analysis was started in Edge at 5:48 AM. PageSpeed returned a report URL but stayed on its loading screen without scores, including after reload. It is recorded as incomplete. The 94 score is a pre-fix benchmark and must not be presented as a fresh post-deployment measurement.
+A fresh PageSpeed analysis was started in Edge at 5:48 AM. A second run at 6:15 AM generated a new report for mobile and desktop. Both runs remained on the loading screen without scores. The latest run is recorded as incomplete. The 94 score is a pre-fix benchmark and must not be presented as a fresh post-deployment measurement.
 
 - [Last completed mobile report](https://pagespeed.web.dev/analysis/https-www-insightistic-com/d0muq24p8b78k3mkkdigd4?form_factor=mobile)
 - [Last completed desktop report](https://pagespeed.web.dev/analysis/https-www-insightistic-com/d0muq24p8b78k3mkkdigd4?form_factor=desktop)
-- [Incomplete post-refresh analysis](https://pagespeed.web.dev/analysis/https-www-insightistic-com/pcoybzs0lm3kz7kb61u1hp?form_factor=mobile)
+- [Incomplete 5:48 AM mobile analysis](https://pagespeed.web.dev/analysis/https-www-insightistic-com/pcoybzs0lm3kz7kb61u1hp?form_factor=mobile)
+- [Incomplete 6:15 AM mobile analysis](https://pagespeed.web.dev/analysis/https-www-insightistic-com/zyt6bqioivmmbsg9kubr3u?form_factor=mobile)
+- [Incomplete 6:15 AM desktop analysis](https://pagespeed.web.dev/analysis/https-www-insightistic-com/zyt6bqioivmmbsg9kubr3u?form_factor=desktop)
 
 ## V4.4.0 release note and production popup
 
 The hosted API What's New feed returns stable customer release 4.4.0, dated 28 December, with notify=true. It lists AI Studio and Article Generator, Agency Pro branding and SMTP, and the eight requested business connection options. The feed returns API build 9c11c4843415950eff37ef4445ece3f0ba9320e8. This was a content-only feed update. No application database migration ran.
 
-The Agency Pro owner account was checked on production desktop and mobile. The feed is available, but the popup remains suppressed by the deployed branded-workspace rule. GitHub app PR #276 is open, mergeable and unmerged. Its current head is a00f3037ee6fd719af8005abc8523bc80223f4bb. The repository reserves merges for the owner. The positive production popup, persisted dismissal, fresh-login suppression and later-version reappearance have not passed E2E acceptance.
+The Agency Pro owner account was checked on production desktop and mobile. The feed is available, but the popup remains suppressed by the deployed branded-workspace rule. GitHub app PR #276 is open, mergeable and unmerged with the popup audience fix. The repository reserves merges for the owner. The positive production popup, persisted dismissal, fresh-login suppression and later-version reappearance have not passed E2E acceptance.
 
 The local release-dialog browser scenarios passed on desktop light mode and mobile dark mode. The focused release notice suite passed four tests. These use simulated account and API state. They confirm the interaction logic in the local build, but they do not substitute for the production owner-account test.
 
@@ -91,5 +93,5 @@ The active production theme is insightistic-marketing-v3 version 1.9.4. The webs
 3. Rerun PageSpeed Insights after the website refresh has stabilized. Address the measured image, cache, unused-JavaScript and main-thread opportunities. Treat 99–100 as an optimization target, not an outcome guarantee.
 4. Collect field Core Web Vitals when sufficient real-user traffic exists. Recheck with Search Console and fresh Google/Bing snippets after recrawl.
 5. Map competing WooCommerce pages and internal links before any consolidation. Build content briefs for website intelligence, AI visibility, technical audits, agency reporting and integrations. Review and rewrite the content library by intent; the route audit did not rewrite every article.
-6. Refresh the Firecrawl source package after the live repairs and upload the reviewed sectioned ingest to the intended ecosystem AI memory once that destination is available. The current 100-page export is local and prepared for sharing, not confirmed as ingested into a remote memory service.
+6. Review and transfer the refreshed 103-page Firecrawl package to the intended ecosystem AI memory. The sectioned export is prepared locally, while remote ingestion remains unconfirmed because no connected memory destination was available in this workflow.
 7. Review WPistic and WordPressistic Insightistic pages, social metadata and schema as a separate cross-property release.
