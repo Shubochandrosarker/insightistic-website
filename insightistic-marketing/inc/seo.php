@@ -147,7 +147,7 @@ function insightistic_output_seo_meta() {
 	$title = insightistic_seo_title();
 	$desc  = insightistic_seo_description();
 	$url   = insightistic_seo_canonical_url();
-	$image = insightistic_asset_url( 'assets/images/insightistic-share-v4-2026-12-28.png' );
+	$image = get_template_directory_uri() . '/assets/images/insightistic-share-v4-2026-12-28.png';
 	$image_alt = __( 'Insightistic business analytics with search, website health, store signals and Agent JOLLEY', 'insightistic-marketing' );
 	if ( is_singular( 'post' ) && has_post_thumbnail() ) {
 		$image_id = get_post_thumbnail_id();
