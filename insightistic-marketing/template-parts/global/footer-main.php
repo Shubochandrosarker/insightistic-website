@@ -30,7 +30,7 @@ $ins_business = insightistic_business_details();
 					<span class="ins-logo__wordmark"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 				</a>
 				<p class="ins-footer__tagline">
-					<?php echo esc_html( insightistic_option( 'insightistic_footer_tagline', __( 'AI business analytics for WordPress & WooCommerce.', 'insightistic-marketing' ) ) ); ?>
+					<?php echo esc_html( insightistic_option( 'insightistic_footer_tagline', __( 'The AI business manager that asks before it acts.', 'insightistic-marketing' ) ) ); ?>
 				</p>
 				<p class="ins-footer__parent"><span class="ins-footer__parent-label"><?php esc_html_e( 'A product of', 'insightistic-marketing' ); ?></span><strong>WordPressistic LLC</strong><span><?php esc_html_e( 'under the WPISTIC EcoSystem', 'insightistic-marketing' ); ?></span></p>
 				<p><a class="ins-link" href="https://wordpressistic.com/" target="_blank" rel="noopener"><?php esc_html_e( 'Part of the WordPressistic ecosystem', 'insightistic-marketing' ); ?> <?php echo insightistic_icon( 'arrow-right', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></p>
@@ -42,52 +42,39 @@ $ins_business = insightistic_business_details();
 			</div>
 
 			<div class="ins-footer__cols">
-				<?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
-					<div class="ins-footer__col"><?php dynamic_sidebar( 'footer-1' ); ?></div>
-				<?php endif; ?>
-				<?php if ( is_active_sidebar( 'footer-2' ) ) : ?>
-					<div class="ins-footer__col"><?php dynamic_sidebar( 'footer-2' ); ?></div>
-				<?php endif; ?>
-				<?php if ( is_active_sidebar( 'footer-3' ) ) : ?>
-					<div class="ins-footer__col"><?php dynamic_sidebar( 'footer-3' ); ?></div>
-				<?php endif; ?>
-
-				<?php if ( ! is_active_sidebar( 'footer-1' ) && ! is_active_sidebar( 'footer-2' ) && ! is_active_sidebar( 'footer-3' ) ) : ?>
-					<div class="ins-footer__col">
-						<h3><?php esc_html_e( 'Product', 'insightistic-marketing' ); ?></h3>
-						<ul>
-							<li><a href="<?php echo esc_url( home_url( '/features' ) ); ?>"><?php esc_html_e( 'Features', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/pricing' ) ); ?>"><?php esc_html_e( 'Pricing', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/traffic-analytics' ) ); ?>"><?php esc_html_e( 'Traffic analytics', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/seo-analytics' ) ); ?>"><?php esc_html_e( 'SEO analytics', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/performance-monitoring' ) ); ?>"><?php esc_html_e( 'Performance monitoring', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/integrations' ) ); ?>"><?php esc_html_e( 'Integrations', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/agency' ) ); ?>"><?php esc_html_e( 'For agencies', 'insightistic-marketing' ); ?></a></li>
-						</ul>
-					</div>
-					<div class="ins-footer__col">
-						<h3><?php esc_html_e( 'Company', 'insightistic-marketing' ); ?></h3>
-						<ul>
-							<li><a href="<?php echo esc_url( home_url( '/about' ) ); ?>"><?php esc_html_e( 'About', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/why-insightistic' ) ); ?>"><?php esc_html_e( 'Why Insightistic', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/security' ) ); ?>"><?php esc_html_e( 'Security', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/changelog' ) ); ?>"><?php esc_html_e( 'Changelog', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/blog' ) ); ?>"><?php esc_html_e( 'Blog', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/knowledgebase' ) ); ?>"><?php esc_html_e( 'Knowledgebase', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/ecosystem' ) ); ?>"><?php esc_html_e( 'Ecosystem', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/sitemap' ) ); ?>"><?php esc_html_e( 'Sitemap', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( home_url( '/contact' ) ); ?>"><?php esc_html_e( 'Contact', 'insightistic-marketing' ); ?></a></li>
-						</ul>
-					</div>
-					<div class="ins-footer__col">
-						<h3><?php esc_html_e( 'App', 'insightistic-marketing' ); ?></h3>
-						<ul>
-							<li><a href="<?php echo esc_url( insightistic_login_url() ); ?>"><?php esc_html_e( 'Sign in', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( insightistic_register_url() ); ?>"><?php esc_html_e( 'Start free', 'insightistic-marketing' ); ?></a></li>
-							<li><a href="<?php echo esc_url( insightistic_dashboard_url() ); ?>"><?php esc_html_e( 'Dashboard', 'insightistic-marketing' ); ?></a></li>
-						</ul>
-					</div>
-				<?php endif; ?>
+				<div class="ins-footer__col">
+					<h3><?php esc_html_e( 'Platform', 'insightistic-marketing' ); ?></h3>
+					<ul>
+						<li><a href="<?php echo esc_url( home_url( '/features/' ) ); ?>"><?php esc_html_e( 'Business analytics', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/ai-insights/' ) ); ?>"><?php esc_html_e( 'Agent JOLLEY insights', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/seo-analytics/' ) ); ?>"><?php esc_html_e( 'Search visibility', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/performance-monitoring/' ) ); ?>"><?php esc_html_e( 'Website health', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/woocommerce-analytics/' ) ); ?>"><?php esc_html_e( 'Store performance', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/integrations/' ) ); ?>"><?php esc_html_e( 'Integrations', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/agency/' ) ); ?>"><?php esc_html_e( 'For agencies', 'insightistic-marketing' ); ?></a></li>
+					</ul>
+				</div>
+				<div class="ins-footer__col">
+					<h3><?php esc_html_e( 'Learn and compare', 'insightistic-marketing' ); ?></h3>
+					<ul>
+						<li><a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>"><?php esc_html_e( 'Plans and pricing', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/ltd/' ) ); ?>"><?php esc_html_e( 'Lifetime offer', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/product-tour/' ) ); ?>"><?php esc_html_e( 'Product tour', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/knowledgebase/' ) ); ?>"><?php esc_html_e( 'Knowledgebase', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blog', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/changelog/' ) ); ?>"><?php esc_html_e( 'Changelog', 'insightistic-marketing' ); ?></a></li>
+					</ul>
+				</div>
+				<div class="ins-footer__col">
+					<h3><?php esc_html_e( 'Company', 'insightistic-marketing' ); ?></h3>
+					<ul>
+						<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About Insightistic', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/security/' ) ); ?>"><?php esc_html_e( 'Security', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( home_url( '/ecosystem/' ) ); ?>"><?php esc_html_e( 'WordPressistic ecosystem', 'insightistic-marketing' ); ?></a></li>
+						<li><a href="<?php echo esc_url( insightistic_register_url() ); ?>"><?php esc_html_e( 'Start free', 'insightistic-marketing' ); ?></a></li>
+					</ul>
+				</div>
 			</div>
 		</div>
 
@@ -136,3 +123,4 @@ $ins_business = insightistic_business_details();
 		</div>
 	</div>
 </footer>
+

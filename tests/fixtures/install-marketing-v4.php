@@ -20,6 +20,8 @@ foreach ( array( 'insightistic-blackfriday-landing/insightistic-blackfriday-land
 $pages = array(
 	'pricing'           => array( 'Pricing', 'pricing' ),
 	'agency'            => array( 'Agency', 'agency' ),
+	'about'             => array( 'About', 'about' ),
+	'contact'           => array( 'Contact', 'contact' ),
 	'privacy-policy'    => array( 'Privacy Policy', 'privacy' ),
 	'ltd'               => array( 'Lifetime Deal', '' ),
 	'giveaway'          => array( 'Giveaway', '' ),
@@ -45,6 +47,12 @@ foreach ( $pages as $slug => list( $title, $template ) ) {
 	if ( 'editorial-general' === $slug ) {
 		$post['post_content'] = '<p>Synthetic general page.</p>';
 	}
+	if ( 'about' === $slug ) {
+		$post['post_content'] = '<p>Legacy editor content used for the About template regression.</p><p>body.insx-theme .insx-about{max-width:1080px;margin:0 auto}</p>';
+	}
+	if ( 'contact' === $slug ) {
+		$post['post_content'] = '<p>Legacy contact content used for the single-form regression.</p>[wpistic_contact_form]';
+	}
 	$id = wp_insert_post( $post, true );
 	if ( is_wp_error( $id ) ) {
 		throw new RuntimeException( $id->get_error_message() );
@@ -54,3 +62,4 @@ foreach ( $pages as $slug => list( $title, $template ) ) {
 	}
 }
 flush_rewrite_rules();
+
