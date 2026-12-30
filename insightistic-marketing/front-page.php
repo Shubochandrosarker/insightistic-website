@@ -1230,7 +1230,7 @@ html{scroll-padding-top:var(--chrome-height,var(--nav-h))}
           <span class="site-capacity" data-capacity>Up to 1 site</span>
           <div><span class="amount">$<span class="amt">29</span></span><small class="price-unit"> /mo</small><div class="per" data-per>billed monthly</div></div>
           <ul><li>1 seat</li><li>Search analytics and AI insights</li><li>30 tracked keywords</li><li>10 client-ready reports per month</li></ul>
-          <a class="btn" href="https://app.insightistic.com/register" rel="noopener">Start Starter</a>
+          <a class="btn" href="https://app.insightistic.com/register?plan=starter" rel="noopener">Start Starter</a>
         </article>
         <article class="price-card tick" data-m="69" data-y="690" data-sites="3" data-seats="3" data-plan="growth" data-features="woocommerce_analytics">
           <span class="pop" data-site-fit hidden>JOLLEY’s pick</span>
@@ -1238,7 +1238,7 @@ html{scroll-padding-top:var(--chrome-height,var(--nav-h))}
           <span class="site-capacity" data-capacity>Up to 3 sites</span>
           <div><span class="amount">$<span class="amt">69</span></span><small class="price-unit"> /mo</small><div class="per" data-per>billed monthly</div></div>
           <ul><li>3 seats</li><li>WooCommerce analytics</li><li>100 tracked keywords</li><li>40 client-ready reports per month</li></ul>
-          <a class="btn acc" href="https://app.insightistic.com/register" rel="noopener">Start Growth</a>
+          <a class="btn acc" href="https://app.insightistic.com/register?plan=growth" rel="noopener">Start Growth</a>
         </article>
         <article class="price-card tick" data-m="149" data-y="1490" data-sites="10" data-seats="10" data-plan="agency" data-features="woocommerce_analytics white_label_reports">
           <span class="pop" data-site-fit hidden>JOLLEY’s pick</span>
@@ -1246,7 +1246,7 @@ html{scroll-padding-top:var(--chrome-height,var(--nav-h))}
           <span class="site-capacity" data-capacity>Up to 10 sites</span>
           <div><span class="amount">$<span class="amt">149</span></span><small class="price-unit"> /mo</small><div class="per" data-per>billed monthly</div></div>
           <ul><li>10 seats</li><li>White-label reports and dashboard</li><li>250 tracked keywords</li><li>150 client-ready reports per month</li></ul>
-          <a class="btn" href="https://app.insightistic.com/register" rel="noopener">Start Agency</a>
+          <a class="btn" href="https://app.insightistic.com/register?plan=agency" rel="noopener">Start Agency</a>
         </article>
         <article class="price-card tick" data-m="299" data-y="2990" data-sites="30" data-seats="25" data-plan="agency_pro" data-features="woocommerce_analytics white_label_reports custom_domain">
           <span class="pop" data-site-fit hidden>JOLLEY’s pick</span>
@@ -1254,7 +1254,7 @@ html{scroll-padding-top:var(--chrome-height,var(--nav-h))}
           <span class="site-capacity" data-capacity>Up to 30 sites</span>
           <div><span class="amount">$<span class="amt">299</span></span><small class="price-unit"> /mo</small><div class="per" data-per>billed monthly</div></div>
           <ul><li>25 seats</li><li>Custom domain and white-label dashboard</li><li>600 tracked keywords</li><li>500 client-ready reports per month</li></ul>
-          <a class="btn" href="https://app.insightistic.com/register" rel="noopener">Start Agency Pro</a>
+          <a class="btn" href="https://app.insightistic.com/register?plan=agency_pro" rel="noopener">Start Agency Pro</a>
         </article>
       </div>
       <div class="ltd">
@@ -1624,6 +1624,7 @@ function setBillingPeriod(yearly){
     $('.amt',plan.card).textContent=priceNumber.format(yearly ? plan.annual : plan.monthly);
     $('.price-unit',plan.card).textContent=yearly ? ' /yr' : ' /mo';
     $('[data-per]',plan.card).textContent=yearly ? 'billed annually' : 'billed monthly';
+    $('.btn',plan.card).setAttribute('href','https://app.insightistic.com/register?plan='+encodeURIComponent(plan.id)+(yearly?'&interval=yearly':''));
   });
   updatePricing();
 }
@@ -2820,4 +2821,3 @@ if(reduced()||motionOff()){gPlaying=false;}
 <?php wp_footer(); ?>
 </body>
 </html>
-

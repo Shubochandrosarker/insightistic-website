@@ -1,0 +1,9 @@
+# Website production parity and pricing-link reconciliation
+
+Session: 30 December 2026 (Asia/Dhaka), authorized follow-up to V4.4.0. Scope marketing website only; app/API/worker are separate operations. Starting GitHub main 5077a465a5ba8c16f75365c8411a5d942570f0fe (merged website PR #29). Canonical local sitewide-20261228 remains dirty; no reset or overwrite. This branch is based on exact main, isolated.
+
+Verified WordPress 7.2 / PHP 8.5.14 / active theme insightistic-marketing-v3 1.9.4. Compared 14 deployed text files using the read-only Bridgistic connector: 12 equal to merged source (newline-normalized), and two differed. The live homepage differs only in the four exact plan CTA hrefs and billing toggle URL synchronization from the earlier approved checkout fix; that exact live source is preserved. The live inc/seo.php differs only in the direct social image URI. Both fixes are already on production; source reconciliation prevents an accidental regression when a future deployment runs from main.
+
+The Developer Guide HTTP 200 body equals the entire merged static artifact (whitespace at end ignored); all 15 extracted title/description/canonical and social metadata elements match. Public social PNG returns 200 and both main/public decoded dimensions are 1200 x 630. The network image is optimized (70985 vs 109795 bytes); sampled RGB pixels every 8 pixels had mean absolute difference zero. No reason to replace the current host image.
+
+The existing homepage pricing fix backup and rollback remain in the earlier 30 Dec work log (canonical dirty worktree). No production mutation or rollback required by this recheck. No registration, payment, email or customer record mutation. The production route suite and new desktop/mobile pricing URL regression run against production without submitting forms. If source-only PR is merged, these two text differences are reconciled; no additional website deployment is necessary.
